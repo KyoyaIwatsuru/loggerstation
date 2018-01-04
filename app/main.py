@@ -26,8 +26,8 @@ class Application(tornado.web.Application):
     def __init__(self, handlers):
         handlers = handlers
         settings = {
-            "template_path": rp("template"),
-            "static_path": rp("assets"),
+            "template_path": rp("./templates"),
+            "static_path": rp("./assets"),
             "debug": options.debug}
         tornado.web.Application.__init__(self, handlers, **settings)
 
@@ -49,7 +49,7 @@ if __name__ == '__main__':
     ]
 
     # cd = os.path.dirname(__file__)
-    for g in glob.glob(rp("../plugins/*")):
+    for g in glob.glob(rp("./plugins/*")):
         module = SourceFileLoader("main", g+"/main.py").load_module()
         for p in [s[1]() for s in inspect.getmembers(module, inspect.isclass) if issubclass(s[1], ArfledPlugin) and s[0] != "ArfledPlugin"]:
             for k, v in p.request_handlers.items():

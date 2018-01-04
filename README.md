@@ -6,7 +6,7 @@ Download an executable file from [Release Page](https://github.com/shoya140/ARFL
 
 ## How to install community plugins
 
-Copy the plugin into a ``plugin/`` directory. Package Manager is on the roadmap :)
+Copy the plugin into a ``plugins`` directory. Package Manager is on the roadmap :)
 
 ## How to develop a plugin
 
