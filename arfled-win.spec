@@ -1,0 +1,27 @@
+# -*- mode: python -*-
+
+block_cipher = None
+
+
+a = Analysis(['app\\main.py'],
+             binaries=[],
+             datas=[('app/template/', 'template'), ('app/assets/', 'assets'), ('plugins/', '../plugins')],
+             hiddenimports=[],
+             hookspath=[],
+             runtime_hooks=[],
+             excludes=[],
+             win_no_prefer_redirects=False,
+             win_private_assemblies=False,
+             cipher=block_cipher)
+pyz = PYZ(a.pure, a.zipped_data,
+             cipher=block_cipher)
+exe = EXE(pyz,
+          a.scripts,
+          a.binaries,
+          a.zipfiles,
+          a.datas,
+          name='arfled-win',
+          debug=False,
+          strip=False,
+          upx=True,
+          console=True )

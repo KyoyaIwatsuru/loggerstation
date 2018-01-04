@@ -1,10 +1,12 @@
+# coding: utf-8
+
 import os
 import sys
 
 cd = os.path.dirname(__file__)
 sys.path.append(os.path.join(cd, "../../app/lib/"))
 
-from interface import ArfledPlugin
+from lib import ArfledPlugin
 
 class ChannelManager(ArfledPlugin):
 

@@ -1,0 +1,19 @@
+{
+  "name": "Arfled",
+  "version": "0.0.1",
+  "description": "Ability Recognition Framework for Learning and EDucation",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "python app/main.py --debug=True",
+    "deploy": "cross-os _deploy",
+    "_deploy": {
+        "darwin": "pyinstaller arfled-mac.spec",
+        "win32": "pyinstaller arfled-win.spec"
+    },
+    "conda": "conda env export | grep -v '^prefix: ' > conda.yaml"
+  },
+  "author": "Shoya Ishimaru",
+  "devDependencies": {
+    "cross-os": "^1.2.2"
+  }
+}
