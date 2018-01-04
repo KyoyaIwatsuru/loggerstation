@@ -2,11 +2,17 @@ import os
 import sys
 import glob
 import socket
+import inspect
 import tornado.web
 import tornado.httpserver
 import tornado.ioloop
 from tornado.options import define, options
 from importlib.machinery import SourceFileLoader
+
+cd = os.path.dirname(__file__)
+sys.path.append(os.path.join(cd, "./lib/"))
+
+from interface import ArfledPlugin  # noqa
 
 define("port", default=8765, help="run on the given port", type=int)
 define("debug", default=False, help="autoreload for debug", type=bool)
@@ -45,9 +51,12 @@ if __name__ == '__main__':
 
     cd = os.path.dirname(__file__)
     for g in glob.glob(os.path.join(cd, "../plugins/*")):
-        plugin_path = g + "/main.py"
-        module = SourceFileLoader("main", plugin_path).load_module()
-        handlers.extend(module.handlers)
+        module = SourceFileLoader("main", g+"/main.py").load_module()
+        for p in [s[1]() for s in inspect.getmembers(module, inspect.isclass) if issubclass(s[1], ArfledPlugin) and s[0] != "ArfledPlugin"]:
+            for k, v in p.request_handlers.items():
+                handlers.append((r"/"+p.name+"/"+k+"/?", v))
+            for k, v in p.web_socket_handlers.items():
+                handlers.append((r"/"+p.name+"/"+k+"/?", v))
 
     # Start tornado server
 
