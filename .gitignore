@@ -1,10 +1,10 @@
-*.pyc
-__pycache__
-node_modules/*
-package-lock.json
 build/*
 dist/*
 data/*
 plugins/*
+!sample
+
+*.pyc
+__pycache__
+
 !.gitkeep
-ffmpeg.exe
