@@ -40,40 +40,41 @@ def rp(relative_path):
     return os.path.join(base_path, relative_path)
 
 
-if __name__ == '__main__':
+# Dynamic plugin loading
 
-    # Dynamic plugin loading
+handlers = [
+    (r"/", IndexViewHandler),
+]
 
-    handlers = [
-        (r"/", IndexViewHandler),
-    ]
-
-    # cd = os.path.dirname(__file__)
-    for g in glob.glob(rp("./plugins/*")):
-        module = SourceFileLoader("main", g+"/main.py").load_module()
-        for p in [s[1]() for s in inspect.getmembers(module, inspect.isclass) if issubclass(s[1], ArfledPlugin) and s[0] != "ArfledPlugin"]:
+module_loaded = ["ArfledPlugin"]  # TODO
+for g in glob.glob(rp("./plugins/*/main.py")):
+    module = SourceFileLoader("main", g).load_module()
+    for s in inspect.getmembers(module, inspect.isclass):
+        if issubclass(s[1], ArfledPlugin) and s[0] not in module_loaded:
+            p = s[1]()
             for k, v in p.request_handlers.items():
                 handlers.append((r"/"+p.name+"/"+k+"/?", v))
             for k, v in p.web_socket_handlers.items():
                 handlers.append((r"/"+p.name+"/"+k+"/?", v))
+        module_loaded.append(s[0])
 
-    # Start tornado server
+# Start tornado server
 
-    tornado.options.parse_command_line()
+tornado.options.parse_command_line()
 
-    try:
-        hostname = socket.gethostbyname(socket.gethostname())
-    except Exception:
-        hostname = 'localhost'
-    port = options.port
-    port_env = os.environ.get("PORT")
-    if port_env:
-        port = port_env
-    print(">> Application is running. Please access to http://"
-          + hostname + ":" + str(port))
-    if options.debug:
-        print("routes:", handlers)
+try:
+    hostname = socket.gethostbyname(socket.gethostname())
+except Exception:
+    hostname = 'localhost'
+port = options.port
+port_env = os.environ.get("PORT")
+if port_env:
+    port = port_env
+print(">> Application is running. Please access to http://"
+      + hostname + ":" + str(port))
+if options.debug:
+    print("routes:", handlers)
 
-    server = tornado.httpserver.HTTPServer(Application(handlers))
-    server.listen(options.port)
-    tornado.ioloop.IOLoop.instance().start()
+server = tornado.httpserver.HTTPServer(Application(handlers))
+server.listen(options.port)
+tornado.ioloop.IOLoop.instance().start()

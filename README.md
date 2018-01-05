@@ -44,17 +44,19 @@ and following web socket endpoints:
 ### sample.py
 
 ```
+# coding: utf-8
+
 import os
 import sys
 
 cd = os.path.dirname(__file__)
 sys.path.append(os.path.join(cd, "../../app/lib/"))
+from lib import ArfledPlugin
 
-from interface import ArfledPlugin
+class SamplePlugin(ArfledPlugin):
 
-class SampleManager(ArfledPlugin):
-
-    interface_path = os.path.join(cd, "interface.json")
+    def __init__(self):
+        super().__init__(interface_path=os.path.join(cd, "interface.json"))
 
     def connect(self):
         return True
@@ -70,7 +72,7 @@ class SampleManager(ArfledPlugin):
         self.is_recording = False
         return True
 
-    def on_raw_event(self, data):  # or define your own functions
+    def on_raw_event(self, data):
         self.stream("raw", data)
         self.stream("filtered", data)
 ```

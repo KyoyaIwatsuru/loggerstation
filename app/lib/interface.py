@@ -6,33 +6,30 @@ import tornado.web
 import tornado.websocket
 
 
-class ArfledPlugin:
+class Singleton(type):
 
-    interface_path = ""
-    name = ""
-    request_handlers = {}
-    web_socket_handlers = {}
-    _instance = None
+    _instances = {}
 
-    def __new__(cls):
-        if cls._instance is None:
-            cls._instance = super().__new__(cls)
-            cls._instance._initialized = False
-        return cls._instance
+    def __call__(cls, *args, **kwargs):
+        if cls not in cls._instances:
+            cls._instances[cls] = super(Singleton, cls).__call__(*args, **kwargs)
+        else:
+            cls._instances[cls].__init__(*args, **kwargs)
+        return cls._instances[cls]
 
-    def __init__(self):
-        if self._instance._initialized:
-            return
-        self._initialized = True
 
-        with open(self.interface_path) as f:
+class ArfledPlugin(metaclass=Singleton):
+
+    def __init__(self, interface_path):
+        with open(interface_path) as f:
             interface = json.load(f)
         self.name = interface["name"]
-
+        self.request_handlers = {}
+        self.web_socket_handlers = {}
         for m in [x for x in inspect.getmembers(self) if x[0] in interface["api"]]:
-            self.request_handlers[m[0]] = type(m[0].title()+"RequestHandler", (RequestHandler, ), {"method": m[1]})
+            self.request_handlers[m[0]] = type(self.name.title()+m[0].title()+"RequestHandler", (RequestHandler, ), {"method": m[1]})
         for s in interface["stream"]:
-            self.web_socket_handlers[s] = type(s.title()+"WebSocketHandler", (WebSocketHandler, ), {})
+            self.web_socket_handlers[s] = type(self.name.title()+s.title()+"WebSocketHandler", (WebSocketHandler, ), {})
 
     def stream(self, name, data):
         self.web_socket_handlers[name].stream(data)
