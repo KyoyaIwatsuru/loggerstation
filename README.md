@@ -2,7 +2,7 @@
 
 ## How to run this software
 
-Download an executable file from [Release Page](https://github.com/shoya140/ARFLED2/releases) or run ``$python app/main.py``
+Download an executable file from [Release Page](https://github.com/shoya140/ARFLED2/releases) or run ``$npm run start``
 
 ## How to install community plugins
 

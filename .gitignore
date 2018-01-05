@@ -1,4 +1,5 @@
-build/*
+pyinstaller-build/*
+pyinstaller-dist/*
 dist/*
 plugins/*
 !sample
