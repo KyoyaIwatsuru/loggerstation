@@ -24,6 +24,7 @@ class ArfledPlugin(metaclass=Singleton):
         with open(interface_path) as f:
             interface = json.load(f)
         self.name = interface["name"]
+        self.description = interface["description"]
         self.request_handlers = {}
         self.web_socket_handlers = {}
         for m in [x for x in inspect.getmembers(self) if x[0] in interface["api"]]:

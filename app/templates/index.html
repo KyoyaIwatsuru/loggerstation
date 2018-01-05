@@ -5,11 +5,18 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
   </head>
   <body>
-    <h2>Routes</h2>
-    <ul>
-    {% for h in handlers %}
-      <li>{{ h }}</li>
+    <h1>Routes</h1>
+    {% for key, item in doc.items() %}
+      <h2>{{ key }}</h2>
+      <p>{{ item["description"] }}</p>
+      <ul>
+        {% for url in item["request"] %}
+          <li><a href="{{ url }}">{{ url }}</a></li>
+        {% end %}
+        {% for url in item["web_socket"] %}
+          <li>{{ url }}</a></li>
+        {% end %}
+      </ul>
     {% end %}
-    </ul>
   </body>
 </html>
