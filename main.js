@@ -1,13 +1,15 @@
 'use strict';
 
-var spawn = require('child_process').spawn;
-var arfledCommand;
-if (process.platform == 'darwin') {
-    arfledCommand = './pyinstaller-dist/arfled-mac';
-} else {
-    arfledCommand = './pyinstaller-dist/arfled-win.exe';
+if (process.env.DEV_MODE === undefined) {
+    var spawn = require('child_process').spawn;
+    var arfledCommand;
+    if (process.platform == 'darwin') {
+        arfledCommand = process.resourcesPath + '/app/pyinstaller-dist/arfled-mac';
+    } else {
+        arfledCommand = process.resourcesPath + '/app/pyinstaller-dist/arfled-win.exe';
+    }
+    var arfledProcess = spawn(arfledCommand, {detached: true});
 }
-var arfledProcess = spawn(arfledCommand, {detached: true});
 
 var electron = require('electron');
 var app = electron.app;
@@ -23,12 +25,13 @@ app.on('window-all-closed', function() {
 
 app.on('ready', function() {
 
-  // ブラウザ(Chromium)の起動, 初期画面のロード
   mainWindow = new BrowserWindow({width: 800, height: 600});
   mainWindow.loadURL('http://localhost:8765');
 
   mainWindow.on('closed', function() {
     mainWindow = null;
-    process.kill(-arfledProcess.pid);
+    if (process.env.DEV_MODE === undefined) {
+      process.kill(-arfledProcess.pid);
+    }
   });
 });

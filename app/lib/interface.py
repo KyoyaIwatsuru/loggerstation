@@ -32,8 +32,15 @@ class ArfledPlugin(metaclass=Singleton):
         for s in interface["stream"]:
             self.web_socket_handlers[s] = type(self.name.title()+s.title()+"WebSocketHandler", (WebSocketHandler, ), {})
 
+    def start_recording(self):
+        self.is_recording_master = True
+
+    def stop_recording(self):
+        self.is_recording_master = False
+
     def stream(self, name, data):
-        self.web_socket_handlers[name].stream(data)
+        handler = self.web_socket_handlers[name]
+        handler.ws_stream(handler, data)
 
 
 class RequestHandler(tornado.web.RequestHandler):
@@ -64,6 +71,6 @@ class WebSocketHandler(tornado.websocket.WebSocketHandler):
     def on_message(self, message):
         pass
 
-    def stream(self, message):
+    def ws_stream(self, message):
         for l in self.listeners:
             self.write_message(message)

@@ -2,5 +2,5 @@
     "name": "sample",
     "description": "Sample code for Arfled plugin",
     "api": ["connect", "disconnect", "start_recording", "stop_recording"],
-    "stream": ["raw", "filtered"]
+    "stream": ["raw"]
 }

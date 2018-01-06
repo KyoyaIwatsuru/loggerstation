@@ -4,24 +4,23 @@
   "description": "Ability Recognition Framework for Learning and EDucation",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "start": "python app/main.py --debug=True",
-    "electron": "node_modules/.bin/electron .",
-    "deploy": "cross-os _deploy && cross-os _package",
-    "_deploy": {
+    "start": "python app/main.py --debug=True | cross-env DEV_MODE=True node_modules/.bin/electron .",
+    "build": "cross-os _pyinstaller && cross-os _electron",
+    "_pyinstaller": {
       "darwin": "pyinstaller arfled-mac.spec --distpath pyinstaller-dist --workpath pyinstaller-build",
       "win32": "pyinstaller arfled-win.spec --distpath pyinstaller-dist --workpath pyinstaller-build"
     },
-    "_package": {
+    "_electron": {
       "darwin": "node_modules/.bin/electron-packager . arfled --out=dist --platform=darwin --arch=x64 --overwrite --prune=true --ignore=plugins --ignore=pyinstaller-build --ignore=pyinstaller-dist/arfled-win",
       "win32": "node_modules/.bin/electron-packager . arfled --out=dist --platform=win32 --arch=x64 --overwrite --prune=true --ignore=plugins --ignore=pyinstaller-build --ignore=pyinstaller-dist/arfled-mac"
     },
     "conda": "conda env export | grep -v '^prefix: ' > conda.yaml"
   },
   "devDependencies": {
+    "cross-env": "^5.1.3",
     "cross-os": "^1.2.2",
     "electron": "1.7.10",
-    "electron-packager": "^10.1.1",
-    "electron-prebuilt": "^1.4.13"
+    "electron-packager": "^10.1.1"
   },
   "main": "main.js",
   "author": "Shoya Ishimaru"
