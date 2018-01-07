@@ -28,6 +28,12 @@ class DocsViewHandler(tornado.web.RequestHandler):
         self.render("docs.html", docs=docs)
 
 
+class StreamViewHandler(tornado.web.RequestHandler):
+    def get(self):
+        url = self.get_argument("url")
+        self.render("stream.html", url=url)
+
+
 class Application(tornado.web.Application):
     def __init__(self, handlers):
         handlers = handlers
@@ -72,6 +78,7 @@ def main():
     handlers = [
         (r"/", IndexViewHandler),
         (r"/docs/?", DocsViewHandler),
+        (r"/stream/?", StreamViewHandler),
     ]
 
     module_loaded = ["ArfledPlugin"]  # TODO

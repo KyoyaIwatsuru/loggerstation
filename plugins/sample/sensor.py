@@ -14,5 +14,5 @@ class SampleSensor(threading.Thread):
 
     def run(self):
         while not self.stop_event.is_set():
-            self.callback(random())
+            self.callback(str(random()))
             time.sleep(0.01)

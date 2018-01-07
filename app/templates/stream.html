@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+
+{% block head %}
+  <script src="{{ static_url('_dist/stream.js') }}"></script>
+{% end %}
+
+{% block content %}
+  <nav class="navbar fixed-top navbar-dark bg-primary">
+    <a class="navbar-brand" href="#">{{ url }}</a>
+  </nav>
+  <div class="content">
+    <p id="debug-text"></p>
+  </div>
+  <script type="application/javascript">
+  $(function() {
+    var ws = new WebSocket("{{ url }}");
+    ws.onmessage = function(e) {
+      $("#debug-text").prepend(e.data+"<br/>");
+    }
+  });
+  </script>
+{% end %}

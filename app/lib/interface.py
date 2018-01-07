@@ -69,13 +69,13 @@ class RequestHandler(tornado.web.RequestHandler):
 
 class WebSocketHandler(tornado.websocket.WebSocketHandler):
 
-    listeners = []
+    callbacks = []
 
     def open(self):
-        self.listeners.append(self)
+        self.callbacks.append(self.callback)
 
     def on_close(self):
-        self.listeners.remove(self)
+        self.callbacks.remove(self.callback)
 
     def check_origin(self, origin):
         return True
@@ -83,6 +83,9 @@ class WebSocketHandler(tornado.websocket.WebSocketHandler):
     def on_message(self, message):
         pass
 
+    def callback(self, message):
+        self.write_message(message)
+
     def ws_stream(self, message):
-        for l in self.listeners:
-            self.write_message(message)
+        for c in self.callbacks:
+            c(message)
