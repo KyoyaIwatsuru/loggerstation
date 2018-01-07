@@ -1,11 +1,10 @@
 'use strict';
 
-var path = require('path');
-var electron = require('electron');
+const path = require('path');
+const electron = require('electron');
 
 var spawn = require('child_process').spawn;
-var cmd = '';
-var args = [];
+var cmd = ''; var args = [];
 if (process.env.DEV_MODE) {
   cmd = 'python';
   args = [path.join(__dirname, 'app', 'main.py'), '--debug=True'];
@@ -20,6 +19,9 @@ var arfledProcess = spawn(cmd, args, {detached: true});
 arfledProcess.stdout.setEncoding('utf-8');
 arfledProcess.stdout.on('data', function (data) {
   console.log(data);
+  if ( data.match(/Application is running./)) {
+  mainWindow.webContents.reload();
+  }
 });
 arfledProcess.stderr.setEncoding('utf-8');
 arfledProcess.stderr.on('data', function (data) {

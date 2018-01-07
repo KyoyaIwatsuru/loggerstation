@@ -1,22 +1,28 @@
-<html>
-  <head>
-    <meta charaset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-  </head>
-  <body>
-    <h1>Routes</h1>
-    {% for key, item in doc.items() %}
-      <h2>{{ key }}</h2>
-      <p>{{ item["description"] }}</p>
-      <ul>
-        {% for url in item["request"] %}
-          <li><a href="{{ url }}">{{ url }}</a></li>
+{% extends "base.html" %}
+
+{% block head %}
+  <script src="{{ static_url('_dist/index.js') }}"></script>
+{% end %}
+
+{% block content %}
+  <nav class="navbar fixed-top navbar-dark bg-primary">
+    <a class="navbar-brand" href="#">Arfled</a>
+    <a href="/docs/" target="_blank"><i class="material-icons md-light">settings</i></a>
+  </nav>
+  <div class="content">
+    <table class="table">
+      <tbody>
+        {% for key, item in docs.items() %}
+        <tr>
+          <td>{{ key }}</td>
+          <td align="right"><button type="button" class="btn btn-outline-primary button-connect" data-id="{{ key }}">Connect</button></td>
+        </tr>
         {% end %}
-        {% for url in item["web_socket"] %}
-          <li>{{ url }}</a></li>
-        {% end %}
-      </ul>
-    {% end %}
-  </body>
-</html>
+        <tr>
+          <td><span class="text-success">Recording</span></td>
+          <td align="right"><button type="button" class="btn btn-outline-success button-recording">Start</button></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+{% end %}

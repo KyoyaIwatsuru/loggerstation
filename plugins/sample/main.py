@@ -17,11 +17,11 @@ class SamplePlugin(ArfledPlugin):
         super().__init__(interface_path=os.path.join(cd, "interface.json"))
         self.is_connected = False
         self.is_recording = False
-        self.sensor = SampleSensor(callback=self.on_raw_event)
 
     def connect(self):
         if self.is_connected:
             return False
+        self.sensor = SampleSensor(callback=self.on_raw_event)
         self.sensor.start()
         self.is_connected = True
         return True

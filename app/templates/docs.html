@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block head %}
+  <script src="{{ static_url('_dist/docs.js') }}"></script>
+{% end %}
+
+{% block content %}
+  <nav class="navbar fixed-top navbar-dark bg-primary">
+    <a class="navbar-brand" href="#">Arfled Documents</a>
+  </nav>
+  <div class="content">
+  {% for key, item in docs.items() %}
+    <h3>{{ key }}</h3>
+    <p>{{ item["description"] }}</p>
+    <ul>
+      {% for url in item["request"] %}
+        <li><a href="{{ url }}">{{ url }}</a></li>
+      {% end %}
+      {% for url in item["web_socket"] %}
+        <li>{{ url }}</a></li>
+      {% end %}
+    </ul>
+  {% end %}
+  </div>
+{% end %}

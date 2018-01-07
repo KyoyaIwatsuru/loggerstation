@@ -15,11 +15,17 @@ from lib import ArfledPlugin  # noqa
 
 define("port", default=8765, help="run on the given port", type=int)
 define("debug", default=False, help="autoreload for debug", type=bool)
-doc = {}
+docs = {}
+
 
 class IndexViewHandler(tornado.web.RequestHandler):
     def get(self):
-        self.render("index.html", doc=doc)
+        self.render("index.html", docs=docs)
+
+
+class DocsViewHandler(tornado.web.RequestHandler):
+    def get(self):
+        self.render("docs.html", docs=docs)
 
 
 class Application(tornado.web.Application):
@@ -28,6 +34,7 @@ class Application(tornado.web.Application):
         settings = {
             "template_path": rp("templates"),
             "static_path": rp("assets"),
+            "static_url_prefix": "/assets/",
             "debug": options.debug}
         tornado.web.Application.__init__(self, handlers, **settings)
 
@@ -39,12 +46,14 @@ def rp(relative_path):
         base_path = os.path.dirname(__file__)
     return os.path.join(base_path, relative_path)
 
+
 def plugin_path():
     try:
         base_path = sys._MEIPASS
     except Exception:
         base_path = os.path.join(os.path.dirname(__file__), "..")
     return os.path.join(base_path, "plugins", "*", "main.py")
+
 
 def main():
 
@@ -62,6 +71,7 @@ def main():
 
     handlers = [
         (r"/", IndexViewHandler),
+        (r"/docs/?", DocsViewHandler),
     ]
 
     module_loaded = ["ArfledPlugin"]  # TODO
@@ -70,21 +80,21 @@ def main():
         for s in inspect.getmembers(module, inspect.isclass):
             if issubclass(s[1], ArfledPlugin) and s[0] not in module_loaded:
                 p = s[1]()
-                doc[p.name] = {"description": p.description, "request": [], "web_socket": []}
+                docs[p.name] = {"description": p.description, "request": [], "web_socket": []}
                 for k, v in p.request_handlers.items():
                     handlers.append((r"/"+p.name+"/"+k+"/?", v))
-                    doc[p.name]["request"].append("http://"+hostname+":"+str(port)+"/"+p.name+"/"+k+"/")
+                    docs[p.name]["request"].append("http://"+hostname+":"+str(port)+"/"+p.name+"/"+k+"/")
                 for k, v in p.web_socket_handlers.items():
                     handlers.append((r"/"+p.name+"/"+k+"/?", v))
-                    doc[p.name]["web_socket"].append("ws://"+hostname+":"+str(port)+"/"+p.name+"/"+k+"/")
+                    docs[p.name]["web_socket"].append("ws://"+hostname+":"+str(port)+"/"+p.name+"/"+k+"/")
             module_loaded.append(s[0])
 
     # Start tornado server
 
     print(">> Application is running. Please access to http://"
-          + hostname + ":" + str(port))
+          + hostname + ":" + str(port), flush=True)
     if options.debug:
-        print("routes:", doc)
+        print("routes:", docs)
 
     server = tornado.httpserver.HTTPServer(Application(handlers))
     server.listen(options.port)
