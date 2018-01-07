@@ -6,6 +6,7 @@ require('./include/style.scss');
 // page specific scripts and styles
 
 function changeButtonState(b, text) {
+    b.removeClass("disabled");
     if (text == "Connect") {
         b.text("Connect");
         b.removeClass("btn-primary").addClass("btn-outline-primary");
@@ -29,16 +30,21 @@ $(function() {
 
     $(".button-connect").on("click", function(){
         var b = $(this);
+        b.addClass("disabled");
         if (b.text() == "Connect") {
             $.get('http://localhost:8765/'+b.data('id')+'/connect/', function(data, status, xhr) {
                 if (data == "succeeded") {
                     changeButtonState(b, "Disconnect");
+                } else {
+                    b.removeClass("disabled");
                 }
             });
         } else {
             $.get('http://localhost:8765/'+b.data('id')+'/disconnect/', function(data, status, xhr) {
                 if (data == "succeeded") {
                     changeButtonState(b, "Connect");
+                } else {
+                    b.removeClass("disabled");
                 }
             });
         }

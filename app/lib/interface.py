@@ -58,12 +58,13 @@ class RequestHandler(tornado.web.RequestHandler):
 
     def get(self, query=""):
         self.set_header("Access-Control-Allow-Origin", "*")
-        if self.method():  # is defined in Plugin class
-            self.write("succeeded")
-        else:
-            self.clear()
-            self.set_status(501, "error")
-            self.finish("<html><body>error</body></html>")
+        try:
+            if self.method():  # is defined in Plugin class
+                self.write("succeeded")
+            else:
+                self.write("failure")
+        except:  # noqa
+            self.write("error")
 
 
 class WebSocketHandler(tornado.websocket.WebSocketHandler):
