@@ -5,7 +5,7 @@ block_cipher = None
 
 a = Analysis(['app/main.py'],
              binaries=[],
-             datas=[('app/templates/', 'templates'), ('app/assets/', 'assets'), ('app/plugins/', 'plugins')],
+             datas=[('app/templates/', 'templates'), ('app/assets/', 'assets'), ('plugins/', 'plugins')],
              hiddenimports=[],
              hookspath=[],
              runtime_hooks=[],

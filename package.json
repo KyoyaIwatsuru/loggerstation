@@ -4,15 +4,15 @@
   "description": "Ability Recognition Framework for Learning and EDucation",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "start": "python app/main.py --debug=True | cross-env DEV_MODE=True node_modules/.bin/electron .",
+    "start": "cross-env DEV_MODE=True ./node_modules/.bin/electron .",
     "build": "cross-os _pyinstaller && cross-os _electron",
     "_pyinstaller": {
       "darwin": "pyinstaller arfled-mac.spec --distpath pyinstaller-dist --workpath pyinstaller-build",
       "win32": "pyinstaller arfled-win.spec --distpath pyinstaller-dist --workpath pyinstaller-build"
     },
     "_electron": {
-      "darwin": "node_modules/.bin/electron-packager . arfled --out=dist --platform=darwin --arch=x64 --overwrite --prune=true --ignore=plugins --ignore=pyinstaller-build --ignore=pyinstaller-dist/arfled-win",
-      "win32": "node_modules/.bin/electron-packager . arfled --out=dist --platform=win32 --arch=x64 --overwrite --prune=true --ignore=plugins --ignore=pyinstaller-build --ignore=pyinstaller-dist/arfled-mac"
+      "darwin": "./node_modules/.bin/electron-packager . arfled --out=dist --platform=darwin --arch=x64 --overwrite --prune=true --ignore=plugins --ignore=pyinstaller-build --ignore=pyinstaller-dist/arfled-win",
+      "win32": ".\\node_modules\\.bin\\electron-packager . arfled --out=dist --platform=win32 --arch=x64 --overwrite --prune=true --ignore=plugins --ignore=pyinstaller-build --ignore=pyinstaller-dist/arfled-mac"
     },
     "conda": "conda env export | grep -v '^prefix: ' > conda.yaml"
   },

@@ -4,7 +4,7 @@ import os
 import sys
 
 cd = os.path.dirname(__file__)
-sys.path.append(os.path.join(cd, "../../app/lib/"))
+sys.path.append(os.path.join(cd, "..", "..", "app", "lib"))
 from lib import ArfledPlugin  # noqa
 
 sys.path.append(cd)

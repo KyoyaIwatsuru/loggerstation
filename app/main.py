@@ -17,7 +17,6 @@ define("port", default=8765, help="run on the given port", type=int)
 define("debug", default=False, help="autoreload for debug", type=bool)
 doc = {}
 
-
 class IndexViewHandler(tornado.web.RequestHandler):
     def get(self):
         self.render("index.html", doc=doc)
@@ -27,8 +26,8 @@ class Application(tornado.web.Application):
     def __init__(self, handlers):
         handlers = handlers
         settings = {
-            "template_path": rp("./templates"),
-            "static_path": rp("./assets"),
+            "template_path": rp("templates"),
+            "static_path": rp("assets"),
             "debug": options.debug}
         tornado.web.Application.__init__(self, handlers, **settings)
 
@@ -40,6 +39,12 @@ def rp(relative_path):
         base_path = os.path.dirname(__file__)
     return os.path.join(base_path, relative_path)
 
+def plugin_path():
+    try:
+        base_path = sys._MEIPASS
+    except Exception:
+        base_path = os.path.join(os.path.dirname(__file__), "..")
+    return os.path.join(base_path, "plugins", "*", "main.py")
 
 def main():
 
@@ -60,7 +65,7 @@ def main():
     ]
 
     module_loaded = ["ArfledPlugin"]  # TODO
-    for g in glob.glob(rp("./plugins/*/main.py")):
+    for g in glob.glob(plugin_path()):
         module = SourceFileLoader("main", g).load_module()
         for s in inspect.getmembers(module, inspect.isclass):
             if issubclass(s[1], ArfledPlugin) and s[0] not in module_loaded:

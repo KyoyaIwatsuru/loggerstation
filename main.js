@@ -1,17 +1,31 @@
 'use strict';
 
-if (process.env.DEV_MODE === undefined) {
-    var spawn = require('child_process').spawn;
-    var arfledCommand;
-    if (process.platform == 'darwin') {
-        arfledCommand = process.resourcesPath + '/app/pyinstaller-dist/arfled-mac';
-    } else {
-        arfledCommand = process.resourcesPath + '/app/pyinstaller-dist/arfled-win.exe';
-    }
-    var arfledProcess = spawn(arfledCommand, {detached: true});
-}
-
+var path = require('path');
 var electron = require('electron');
+
+var spawn = require('child_process').spawn;
+var cmd = '';
+var args = [];
+if (process.env.DEV_MODE) {
+  cmd = 'python';
+  args = [path.join(__dirname, 'app', 'main.py'), '--debug=True'];
+} else {
+  if (process.platform == 'darwin') {
+      cmd = process.resourcesPath + '/app/pyinstaller-dist/arfled-mac';
+  } else {
+      cmd = process.resourcesPath + '/app/pyinstaller-dist/arfled-win.exe';
+  }
+}
+var arfledProcess = spawn(cmd, args, {detached: true});
+arfledProcess.stdout.setEncoding('utf-8');
+arfledProcess.stdout.on('data', function (data) {
+  console.log(data);
+});
+arfledProcess.stderr.setEncoding('utf-8');
+arfledProcess.stderr.on('data', function (data) {
+  console.error(data);
+});
+
 var app = electron.app;
 var BrowserWindow = electron.BrowserWindow;
 
@@ -30,8 +44,6 @@ app.on('ready', function() {
 
   mainWindow.on('closed', function() {
     mainWindow = null;
-    if (process.env.DEV_MODE === undefined) {
-      process.kill(-arfledProcess.pid);
-    }
+    process.kill(arfledProcess.pid);
   });
 });
