@@ -27,10 +27,15 @@ class ArfledPlugin(metaclass=Singleton):
         self.description = interface["description"]
         self.request_handlers = {}
         self.web_socket_handlers = {}
+        self.is_connected = False
         for m in [x for x in inspect.getmembers(self) if x[0] in interface["api"]]:
             self.request_handlers[m[0]] = type(self.name.title()+m[0].title()+"RequestHandler", (RequestHandler, ), {"method": m[1]})
         for s in interface["stream"]:
             self.web_socket_handlers[s] = type(self.name.title()+s.title()+"WebSocketHandler", (WebSocketHandler, ), {})
+        self.request_handlers["status"] = type(self.name.title()+"StatusRequestHandler", (StatusRequestHandler, ), {"method": self.status})
+
+    def status(self):
+        return {"is_connected": self.is_connected}
 
     def start_recording(self):
         self.is_recording_master = True
@@ -41,6 +46,12 @@ class ArfledPlugin(metaclass=Singleton):
     def stream(self, name, data):
         handler = self.web_socket_handlers[name]
         handler.ws_stream(handler, data)
+
+
+class StatusRequestHandler(tornado.web.RequestHandler):
+
+    def get(self):
+        self.write(json.dumps(self.method()))
 
 
 class RequestHandler(tornado.web.RequestHandler):

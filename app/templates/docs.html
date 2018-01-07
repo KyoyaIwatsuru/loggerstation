@@ -14,7 +14,7 @@
     <p>{{ item["description"] }}</p>
     <ul>
       {% for url in item["request"] %}
-        <li><a href="{{ url }}">{{ url }}</a></li>
+        <li><a href="{{ url }}" target="_blank">{{ url }}</a></li>
       {% end %}
       {% for url in item["web_socket"] %}
         <li>{{ url }}</a></li>
