@@ -51,6 +51,7 @@ class ArfledPlugin(metaclass=Singleton):
 class StatusRequestHandler(tornado.web.RequestHandler):
 
     def get(self):
+        self.set_header("Access-Control-Allow-Origin", "*")
         self.write(json.dumps(self.method()))
 
 

@@ -9,12 +9,15 @@
     <a class="navbar-brand" href="#">Arfled Documents</a>
   </nav>
   <div class="content">
+  <div id="response-alert" class="alert alert-success" role="alert" style="display:none">
+    <span id="request-url"></span> <strong id="request-response"></strong>
+  </div>
   {% for key, item in docs.items() %}
     <h3>{{ key }}</h3>
     <p>{{ item["description"] }}</p>
     <ul>
       {% for url in item["request"] %}
-        <li><a href="{{ url }}" target="_blank">{{ url }}</a></li>
+        <li><a href="#" class="docs-request" data-id="{{ url }}">{{ url }}</a></li>
       {% end %}
       {% for url in item["web_socket"] %}
         <li><a href="/stream/?url={{ url }}" target="_blank">{{ url }}</a></li>
