@@ -20,6 +20,8 @@ class Singleton(type):
 
 class ArfledPlugin(metaclass=Singleton):
 
+    listeners = {}
+
     def __init__(self, interface_path):
         with open(interface_path) as f:
             interface = json.load(f)
@@ -31,7 +33,8 @@ class ArfledPlugin(metaclass=Singleton):
         for m in [x for x in inspect.getmembers(self) if x[0] in interface["api"]]:
             self.request_handlers[m[0]] = type(self.name.title()+m[0].title()+"RequestHandler", (RequestHandler, ), {"method": m[1]})
         for s in interface["stream"]:
-            self.web_socket_handlers[s] = type(self.name.title()+s.title()+"WebSocketHandler", (WebSocketHandler, ), {})
+            self.listeners[s] = []
+            self.web_socket_handlers[s] = type(self.name.title()+s.title()+"WebSocketHandler", (WebSocketHandler, ), {"listeners": self.listeners[s]})
         self.request_handlers["status"] = type(self.name.title()+"StatusRequestHandler", (StatusRequestHandler, ), {"method": self.status})
 
     def status(self):
@@ -70,13 +73,11 @@ class RequestHandler(tornado.web.RequestHandler):
 
 class WebSocketHandler(tornado.websocket.WebSocketHandler):
 
-    callbacks = []
-
     def open(self):
-        self.callbacks.append(self.callback)
+        self.listeners.append(self)
 
     def on_close(self):
-        self.callbacks.remove(self.callback)
+        self.listeners.remove(self)
 
     def check_origin(self, origin):
         return True
@@ -84,9 +85,6 @@ class WebSocketHandler(tornado.websocket.WebSocketHandler):
     def on_message(self, message):
         pass
 
-    def callback(self, message):
-        self.write_message(message)
-
     def ws_stream(self, message):
-        for c in self.callbacks:
-            c(message)
+        for l in self.listeners:
+            l.write_message(message)
