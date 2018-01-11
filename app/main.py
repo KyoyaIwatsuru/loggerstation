@@ -3,6 +3,7 @@
 import os
 import sys
 import glob
+import json
 import socket
 import inspect
 import tornado.web
@@ -12,6 +13,7 @@ from tornado.options import define, options
 from importlib.machinery import SourceFileLoader
 
 from lib import ArfledPlugin  # noqa
+from lib import ArfledRecorder  # noqa
 
 define("port", default=8765, help="run on the given port", type=int)
 define("debug", default=False, help="autoreload for debug", type=bool)
@@ -32,6 +34,20 @@ class StreamViewHandler(tornado.web.RequestHandler):
     def get(self):
         url = self.get_argument("url")
         self.render("stream.html", url=url)
+
+
+class RecordingRequestHandler(tornado.web.RequestHandler):
+
+    def get(self, query="status"):
+        self.set_header("Access-Control-Allow-Origin", "*")
+        if query == "start":
+            ArfledRecorder().start_reocrding()
+            self.write("succeeded")
+        elif query == "stop":
+            ArfledRecorder().stop_recording()
+            self.write("succeeded")
+        else:
+            self.write(json.dumps({"is_recording": ArfledRecorder().is_recording}))
 
 
 class Application(tornado.web.Application):
@@ -79,6 +95,7 @@ def main():
         (r"/", IndexViewHandler),
         (r"/docs/?", DocsViewHandler),
         (r"/stream/?", StreamViewHandler),
+        (r"/recording/(\w+)/?", RecordingRequestHandler)
     ]
 
     module_loaded = ["ArfledPlugin"]  # TODO

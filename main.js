@@ -7,7 +7,7 @@ var spawn = require('child_process').spawn;
 var cmd = ''; var args = [];
 if (process.env.DEV_MODE) {
   cmd = 'python';
-  args = [path.join(__dirname, 'app', 'main.py'), '--debug=True'];
+  args = ['-u', path.join(__dirname, 'app', 'main.py'), '--debug=True'];
 } else {
   if (process.platform == 'darwin') {
       cmd = process.resourcesPath + '/app/pyinstaller-dist/arfled-mac';

@@ -1,9 +1,11 @@
 # coding: utf-8
 
+import os
 import json
 import inspect
 import tornado.web
 import tornado.websocket
+from datetime import datetime as dt
 
 
 class Singleton(type):
@@ -18,6 +20,48 @@ class Singleton(type):
         return cls._instances[cls]
 
 
+class ArfledRecorder(metaclass=Singleton):
+
+    recording_dir = ""
+    is_recording = False
+    recording_files = []
+    recording_queues = []
+
+    def start_reocrding(self):
+        if self.is_recording:
+            return False
+        dt_string = dt.strftime(dt.now(), "%Y-%m-%d_%H-%M-%S.%f")
+        self.recording_dir = os.path.join(os.path.expanduser('~')+"/arfled/", dt_string)
+        os.makedirs(self.recording_dir)
+        for rf in self.recording_files:
+            with open(os.path.join(self.recording_dir, rf[0]), "w") as f:
+                f.write(rf[1]+"\n")
+        self.is_recording = True
+        return True
+
+    def stop_recording(self):
+        if not self.is_recording:
+            return False
+        self.is_recording = False
+        return True
+
+    def write_to(self, name, data, flash=True):
+        if flash:
+            with open(os.path.join(self.recording_dir, name), "a") as f:
+                f.write(data+"\n")
+        else:
+            try:
+                queue = self.recording_queues[name]
+            except:  # noqa
+                self.recording_queues[name] = []
+                queue = self.recording_queues[name]
+            queue.append(data+"\n")
+            if len(queue) > 100:
+                with open(os.path.join(self.recording_dir, name), "a") as f:
+                    f.write(data+"\n")
+            self.recording_queues[name] = []
+
+
 class ArfledPlugin(metaclass=Singleton):
 
     listeners = {}
@@ -29,22 +73,28 @@ class ArfledPlugin(metaclass=Singleton):
         self.description = interface["description"]
         self.request_handlers = {}
         self.web_socket_handlers = {}
+        self.recording_files = interface["recording_files"]
         self.is_connected = False
-        for m in [x for x in inspect.getmembers(self) if x[0] in interface["api"]]:
+        for m in [x for x in inspect.getmembers(self) if x[0] in interface["apis"]]:
             self.request_handlers[m[0]] = type(self.name.title()+m[0].title()+"RequestHandler", (RequestHandler, ), {"method": m[1]})
-        for s in interface["stream"]:
+        for s in interface["streams"]:
             self.listeners[s] = []
             self.web_socket_handlers[s] = type(self.name.title()+s.title()+"WebSocketHandler", (WebSocketHandler, ), {"listeners": self.listeners[s]})
         self.request_handlers["status"] = type(self.name.title()+"StatusRequestHandler", (StatusRequestHandler, ), {"method": self.status})
 
+    def connect(self):
+        if self.is_connected:
+            return False
+        ArfledRecorder().recording_files.extend(self.recording_files)
+
+    def disconnect(self):
+        if not self.is_connected:
+            return False
+        for rf in self.recording_files:
+            ArfledRecorder().recording_files.remove(rf)
+
     def status(self):
         return {"is_connected": self.is_connected}
-
-    def start_recording(self):
-        self.is_recording_master = True
-
-    def stop_recording(self):
-        self.is_recording_master = False
 
     def stream(self, name, data):
         handler = self.web_socket_handlers[name]
