@@ -24,8 +24,11 @@ Minimum requirements for a plugin are ``interface.json`` and ``main.py``.
 ```
 {
     "name": "sample",
-    "api": ["connect", "disconnect", "start_recording", "stop_recording"],
-    "stream": ["raw", "filtered"]
+    "apis": ["connect", "disconnect"],
+    "streams": ["raw", "filtered"],
+    "recording_files: [
+        ["sample_raw.csv", #timestamp,value]
+    ]
 }
 ```
 
@@ -33,13 +36,15 @@ Then Arfled creates following API endpoints
 
 * ``http://localhost:8765/sample/connect/``
 * ``http://localhost:8765/sample/disconnect/``
-* ``http://localhost:8765/sample/start_recording/``
-* ``http://localhost:8765/sample/stop_recording/``
 
 and following web socket endpoints:
 
 * ``ws://localhost:8765/sample/raw/``
 * ``ws://localhost:8765/sample/filtered/``
+
+and following file:
+
+* ``~/arfled/%Y-%m-%d_%H-%M-%S.%f/sample_raw.csv``
 
 **sample.py**
 
@@ -50,34 +55,29 @@ import sys
 cd = os.path.dirname(__file__)
 sys.path.append(os.path.join(cd, "../../app/lib/"))
 from lib import ArfledPlugin
+from lib import ArfledRecorder
 
 class SamplePlugin(ArfledPlugin):
 
     def __init__(self):
         super().__init__(interface_path=os.path.join(cd, "interface.json"))
-        self.is_recording = Flase
 
     def connect(self):
+        super().connect()
+
         # codes for connecting a sensor ....
         return True
 
     def disconnect(self):
+        super.disconnect()
+
         # codes for connecting a sensor ....
-        return True
-
-    def start_recording(self):
-        self.is_recording = True
-        self.prepare_recording("filename.csv", header="#timestamp, value")
-        return True
-
-    def stop_recording(self):
-        self.is_recording = False
         return True
 
     def on_raw_event(self, data):
         self.stream("raw", data)
-        if self.is_recording:
-            self.write_to("filename.csv", data)
+        if ArfledRecorder().is_recording:
+            ArfledRecorder().write_to("sample_raw.csv", data)
 
         # Codes fo filtering data
         self.stream("filtered", data)
