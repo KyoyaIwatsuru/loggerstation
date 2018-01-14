@@ -25,7 +25,7 @@ class ArfledRecorder(metaclass=Singleton):
     recording_dir = ""
     is_recording = False
     recording_files = []
-    recording_queues = []
+    recording_queues = {}
 
     def start_reocrding(self):
         if self.is_recording:
@@ -45,7 +45,7 @@ class ArfledRecorder(metaclass=Singleton):
         self.is_recording = False
         return True
 
-    def write_to(self, name, data, flash=True):
+    def write_to(self, name, data, flash=False):
         if flash:
             with open(os.path.join(self.recording_dir, name), "a") as f:
                 f.write(data+"\n")
@@ -58,8 +58,8 @@ class ArfledRecorder(metaclass=Singleton):
             queue.append(data+"\n")
             if len(queue) > 100:
                 with open(os.path.join(self.recording_dir, name), "a") as f:
-                    f.write(data+"\n")
-            self.recording_queues[name] = []
+                    f.write("".join(queue))
+                self.recording_queues[name] = []
 
 
 class ArfledPlugin(metaclass=Singleton):

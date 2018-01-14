@@ -4,6 +4,6 @@
     "apis": ["connect", "disconnect"],
     "streams": ["raw"],
     "recording_files": [
-        ["sample_raw.csv", "#timestamp, value"]
+        ["sample_raw.csv", "#timestamp,value"]
     ]
 }

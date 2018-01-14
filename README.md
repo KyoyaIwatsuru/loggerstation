@@ -24,12 +24,14 @@ Minimum requirements for a plugin are ``interface.json`` and ``main.py``.
 ```
 {
     "name": "sample",
+    "description": "Sample code for Arfled plugin",
     "apis": ["connect", "disconnect"],
     "streams": ["raw", "filtered"],
-    "recording_files: [
-        ["sample_raw.csv", #timestamp,value]
+    "recording_files": [
+        ["sample_raw.csv", "#timestamp,value"],
     ]
 }
+
 ```
 
 Then Arfled creates following API endpoints
