@@ -41,8 +41,14 @@ app.on('window-all-closed', function() {
 
 app.on('ready', function() {
 
-  mainWindow = new BrowserWindow({width: 800, height: 600});
+  mainWindow = new BrowserWindow({
+      width: 400,
+      height: 600,
+      resizable: false
+  });
   mainWindow.loadURL('http://localhost:8765');
+  const size = electron.screen.getPrimaryDisplay().workAreaSize
+  mainWindow.setPosition(size.width - 400, size.height - 600);
 
   mainWindow.on('closed', function() {
     mainWindow = null;
