@@ -17,8 +17,8 @@
       "win32": "pyinstaller arfled-win.spec --distpath pyinstaller-dist --workpath pyinstaller-build"
     },
     "_electron": {
-      "darwin": "electron-packager . arfled --out=dist --platform=darwin --arch=x64 --overwrite --prune=true --ignore=plugins --ignore=pyinstaller-build --ignore=pyinstaller-dist/arfled-win",
-      "win32": "electron-packager . arfled --out=dist --platform=win32 --arch=x64 --overwrite --prune=true --ignore=plugins --ignore=pyinstaller-build --ignore=pyinstaller-dist/arfled-mac"
+      "darwin": "electron-packager . Arfled --out=dist --platform=darwin --arch=x64 --overwrite --prune=true --icon=app/assets/static/img/icon.icns --ignore=plugins --ignore=pyinstaller-build --ignore=pyinstaller-dist/arfled-win",
+      "win32": "electron-packager . Arfled --out=dist --platform=win32 --arch=x64 --overwrite --prune=true --icon=app/assets/static/img/icon.ico --ignore=plugins --ignore=pyinstaller-build --ignore=pyinstaller-dist/arfled-mac"
     },
     "conda": "conda env export | grep -v '^prefix: ' > conda.yaml"
   },

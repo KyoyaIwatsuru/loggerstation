@@ -26,10 +26,9 @@ class SamplePlugin(ArfledPlugin):
     def disconnect(self):
         super().disconnect()
         self.sensor.stop()
-        self.is_connected = False
         return True
 
     def on_raw_event(self, data):
-        self.stream("raw", data)
+        super().stream("raw", data)
         if ArfledRecorder().is_recording:
             ArfledRecorder().write_to("sample_raw.csv", data, flash=False)
