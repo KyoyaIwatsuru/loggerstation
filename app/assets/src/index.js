@@ -8,7 +8,7 @@ require('./include/style.scss');
 var n_connected = 0
 
 function changeButtonState(b, text) {
-    b.removeClass("disabled");
+    b.prop("disabled", false);
     if (text == "Connect") {
         b.text("Connect");
         b.removeClass("btn-primary").addClass("btn-outline-primary");
@@ -20,9 +20,9 @@ function changeButtonState(b, text) {
 
 function updateRecordingButtonState() {
     if (n_connected > 0) {
-        $(".button-recording").removeClass("disabled")
+        $(".button-recording").prop("disabled", false);
     } else {
-        $(".button-recording").addClass("disabled")
+        $(".button-recording").prop("disabled", true);
     }
 }
 
@@ -44,14 +44,14 @@ $(function() {
 
     $.get('http://localhost:8765/recording/status/', function(data, status, xhr) {
         if (data["is_recording"]) {
-            $(".button-connect").addClass("disabled");
+            $(".button-connect").prop("disabled", true);
         }
     }, "json");
 
 
     $(".button-connect").on("click", function(){
         var b = $(this);
-        b.addClass("disabled");
+        b.prop("disabled", true);
         if (b.text() == "Connect") {
             $.get('http://localhost:8765/'+b.data('id')+'/connect/', function(data, status, xhr) {
                 if (data == "succeeded") {
@@ -59,7 +59,7 @@ $(function() {
                     n_connected += 1
                     updateRecordingButtonState();
                 } else {
-                    b.removeClass("disabled");
+                    b.prop("disabled", false);
                 }
             });
         } else {
@@ -69,7 +69,7 @@ $(function() {
                     n_connected -= 1
                     updateRecordingButtonState();
                 } else {
-                    b.removeClass("disabled");
+                    b.prop("disabled", false);
                 }
             });
         }
@@ -77,27 +77,27 @@ $(function() {
 
     $(".button-recording").on("click", function(){
         var b = $(this);
-        b.addClass("disabled");
+        b.prop("disabled", true);
         if (b.text() == "Start") {
             $.get('http://localhost:8765/recording/start/', function(data, status, xhr) {
                 if (data == "succeeded") {
-                    b.removeClass("disabled");
-                    $(".button-connect").addClass("disabled");
+                    b.prop("disabled", false);
+                    $(".button-connect").prop("disabled", true);
                     b.text("Stop");
-                    b.removeClass("btn-success").addClass("btn-success");
+                    b.removeClass("btn-outline-success").addClass("btn-success");
                 } else {
-                    b.removeClass("disabled");
+                    b.prop("disabled", false);
                 }
             });
         } else {
             $.get('http://localhost:8765/recording/stop/', function(data, status, xhr) {
                 if (data == "succeeded") {
-                    b.removeClass("disabled");
-                    $(".button-connect").removeClass("disabled");
+                    b.prop("disabled", false);
+                    $(".button-connect").prop("disabled", false);
                     b.text("Start");
                     b.removeClass("btn-success").addClass("btn-outline-success");
                 } else {
-                    b.removeClass("disabled");
+                    b.prop("disabled", false);
                 }
             });
         }

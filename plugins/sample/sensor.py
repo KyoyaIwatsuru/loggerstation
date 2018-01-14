@@ -1,5 +1,6 @@
 import time
 import threading
+from datetime import datetime as dt
 from random import random
 
 class SampleSensor(threading.Thread):
@@ -14,5 +15,5 @@ class SampleSensor(threading.Thread):
 
     def run(self):
         while not self.stop_event.is_set():
-            self.callback(("%d,%f" %(time.time(), random())))
+            self.callback(("%d,%f" %(dt.utcnow().timestamp()*1000, random())))
             time.sleep(0.01)
