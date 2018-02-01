@@ -117,8 +117,9 @@ class RequestHandler(tornado.web.RequestHandler):
                 self.write("succeeded")
             else:
                 self.write("failure")
-        except:  # noqa
-            self.write("error")
+        except Exception as e:  # noqa
+            self.write("error " + str(e))
+            print(e)
 
 
 class WebSocketHandler(tornado.websocket.WebSocketHandler):
