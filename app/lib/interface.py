@@ -6,7 +6,7 @@ import inspect
 import tornado.web
 import tornado.websocket
 from datetime import datetime as dt
-
+from PIL import ImageGrab
 
 class Singleton(type):
 
@@ -37,12 +37,28 @@ class ArfledRecorder(metaclass=Singleton):
             with open(os.path.join(self.recording_dir, rf[0]), "w") as f:
                 f.write(rf[1]+"\n")
         self.is_recording = True
+        self.click_count = 0
+
+        with open(os.path.join(self.recording_dir, "capture.csv"), "w") as f:
+            f.write("#timestamp,date_time,label\n")
+        self.capture()
         return True
 
     def stop_recording(self):
         if not self.is_recording:
             return False
         self.is_recording = False
+        return True
+
+    def capture(self):
+        if not self.is_recording:
+            return False
+
+        self.click_count += 1
+        img = ImageGrab.grab()
+        img.save(os.path.join(self.recording_dir, str(self.click_count).zfill(3)+"_back.png"))
+        with open(os.path.join(self.recording_dir, "capture.csv"), "a") as f:
+            f.write("%d,%s,%d\n" % (dt.utcnow().timestamp()*1000, dt.strftime(dt.now(), "%Y-%m-%d_%H-%M-%S.%f"), self.click_count))
         return True
 
     def write_to(self, name, data, flash=False):

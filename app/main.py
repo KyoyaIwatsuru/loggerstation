@@ -41,11 +41,20 @@ class RecordingRequestHandler(tornado.web.RequestHandler):
     def get(self, query="status"):
         self.set_header("Access-Control-Allow-Origin", "*")
         if query == "start":
-            ArfledRecorder().start_reocrding()
-            self.write("succeeded")
+            if ArfledRecorder().start_reocrding():
+                self.write("succeeded")
+            else:
+                self.write("failure")
         elif query == "stop":
-            ArfledRecorder().stop_recording()
-            self.write("succeeded")
+            if ArfledRecorder().stop_recording():
+                self.write("succeeded")
+            else:
+                self.write("failure")
+        elif query == "capture":
+            if ArfledRecorder().capture():
+                self.write("succeeded")
+            else:
+                self.write("failure")
         else:
             self.write(json.dumps({"is_recording": ArfledRecorder().is_recording}))
 
