@@ -38,13 +38,14 @@ $(function() {
             } else {
                 changeButtonState(b, "Connect");
             }
+            updateRecordingButtonState();
         }, "json");
     });
-    updateRecordingButtonState();
 
     $.get('http://localhost:8765/recording/status/', function(data, status, xhr) {
         if (data["is_recording"]) {
             $(".button-connect").prop("disabled", true);
+            $(".button-recording").text("Stop");
         }
     }, "json");
 

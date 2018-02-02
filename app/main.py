@@ -55,6 +55,12 @@ class RecordingRequestHandler(tornado.web.RequestHandler):
                 self.write("succeeded")
             else:
                 self.write("failure")
+        elif query == "artifact":
+            data = self.get_argument("data", "")
+            if ArfledRecorder().artifact(data):
+                self.write("succeeded")
+            else:
+                self.write("failure")
         else:
             self.write(json.dumps({"is_recording": ArfledRecorder().is_recording}))
 

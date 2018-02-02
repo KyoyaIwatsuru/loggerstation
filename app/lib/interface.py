@@ -8,6 +8,7 @@ import tornado.websocket
 from datetime import datetime as dt
 from PIL import ImageGrab
 
+
 class Singleton(type):
 
     _instances = {}
@@ -28,8 +29,6 @@ class ArfledRecorder(metaclass=Singleton):
     recording_queues = {}
 
     def start_reocrding(self):
-        if self.is_recording:
-            return False
         dt_string = dt.strftime(dt.now(), "%Y-%m-%d_%H-%M-%S.%f")
         self.recording_dir = os.path.join(os.path.expanduser('~')+"/arfled/", dt_string)
         os.makedirs(self.recording_dir)
@@ -41,6 +40,8 @@ class ArfledRecorder(metaclass=Singleton):
 
         with open(os.path.join(self.recording_dir, "capture.csv"), "w") as f:
             f.write("#timestamp,date_time,label\n")
+        with open(os.path.join(self.recording_dir, "artifact.csv"), "w") as f:
+            f.write("#timestamp,label\n")
         self.capture()
         return True
 
@@ -59,6 +60,14 @@ class ArfledRecorder(metaclass=Singleton):
         img.save(os.path.join(self.recording_dir, str(self.click_count).zfill(3)+"_back.png"))
         with open(os.path.join(self.recording_dir, "capture.csv"), "a") as f:
             f.write("%d,%s,%d\n" % (dt.utcnow().timestamp()*1000, dt.strftime(dt.now(), "%Y-%m-%d_%H-%M-%S.%f"), self.click_count))
+        return True
+
+    def artifact(self, data):
+        if not self.is_recording:
+            return False
+
+        with open(os.path.join(self.recording_dir, "artifact.csv"), "a") as f:
+            f.write("%d,%s\n" % (dt.utcnow().timestamp()*1000, data))
         return True
 
     def write_to(self, name, data, flash=False):
@@ -102,12 +111,14 @@ class ArfledPlugin(metaclass=Singleton):
         if self.is_connected:
             return False
         ArfledRecorder().recording_files.extend(self.recording_files)
+        self.is_connected = True
 
     def disconnect(self):
         if not self.is_connected:
             return False
         for rf in self.recording_files:
             ArfledRecorder().recording_files.remove(rf)
+        self.is_connected = False
 
     def status(self):
         return {"is_connected": self.is_connected}
