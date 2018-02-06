@@ -13,8 +13,8 @@
     },
     "build": "webpack --progress --optimize-minimize && cross-os _pyinstaller && cross-os _electron",
     "_pyinstaller": {
-      "darwin": "pyinstaller arfled-mac.spec --distpath pyinstaller-dist --workpath pyinstaller-build",
-      "win32": "pyinstaller arfled-win.spec --distpath pyinstaller-dist --workpath pyinstaller-build"
+      "darwin": "pyinstaller arfled-mac.spec --distpath pyinstaller-dist --workpath pyinstaller-build --clean --noconsole",
+      "win32": "pyinstaller arfled-win.spec --distpath pyinstaller-dist --workpath pyinstaller-build --clean --noconsole"
     },
     "_electron": {
       "darwin": "electron-packager . Arfled --out=dist --platform=darwin --arch=x64 --overwrite --prune=true --icon=app/assets/static/img/icon.icns --ignore=plugins --ignore=pyinstaller-build --ignore=pyinstaller-dist/arfled-win",
