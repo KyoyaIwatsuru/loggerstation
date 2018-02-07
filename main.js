@@ -15,7 +15,7 @@ if (process.env.DEV_MODE) {
       cmd = process.resourcesPath + '/app/pyinstaller-dist/arfled-win.exe';
   }
 }
-var arfledProcess = spawn(cmd, args, {detached: true});
+var arfledProcess = spawn(cmd, args, {detached: false});
 arfledProcess.stdout.setEncoding('utf-8');
 arfledProcess.stdout.on('data', function (data) {
   console.log(data);
@@ -52,6 +52,5 @@ app.on('ready', function() {
 
   mainWindow.on('closed', function() {
     mainWindow = null;
-    process.kill(arfledProcess.pid);
   });
 });
