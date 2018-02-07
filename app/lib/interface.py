@@ -99,6 +99,7 @@ class ArfledPlugin(metaclass=Singleton):
         self.request_handlers = {}
         self.web_socket_handlers = {}
         self.recording_files = interface["recording_files"]
+        self.is_supported = True
         self.is_connected = False
         for m in [x for x in inspect.getmembers(self) if x[0] in interface["apis"]]:
             self.request_handlers[m[0]] = type(self.name.title()+m[0].title()+"RequestHandler", (RequestHandler, ), {"method": m[1]})
@@ -108,7 +109,7 @@ class ArfledPlugin(metaclass=Singleton):
         self.request_handlers["status"] = type(self.name.title()+"StatusRequestHandler", (StatusRequestHandler, ), {"method": self.status})
 
     def connect(self):
-        if self.is_connected:
+        if (not self.is_supported) or self.is_connected:
             return False
         ArfledRecorder().recording_files.extend(self.recording_files)
         self.is_connected = True

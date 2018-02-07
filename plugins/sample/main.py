@@ -2,20 +2,18 @@
 
 import os
 import sys
-
-cd = os.path.dirname(__file__)
-sys.path.append(os.path.join(cd, "..", "..", "app", "lib"))
 from lib import ArfledPlugin  # noqa
 from lib import ArfledRecorder  # noqa
 
-sys.path.append(cd)
+sys.path.append(os.path.dirname(__file__))
 from sensor import SampleSensor  # noqa
 
 
 class SamplePlugin(ArfledPlugin):
 
     def __init__(self):
-        super().__init__(interface_path=os.path.join(cd, "interface.json"))
+        self.cd = os.path.dirname(__file__)
+        super().__init__(interface_path=os.path.join(self.cd, "interface.json"))
 
     def connect(self):
         super().connect()

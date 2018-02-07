@@ -12,6 +12,7 @@ import tornado.ioloop
 from tornado.options import define, options
 from importlib.machinery import SourceFileLoader
 
+sys.path.append(os.path.join(os.path.dirname(__file__), "lib"))
 from lib import ArfledPlugin  # noqa
 from lib import ArfledRecorder  # noqa
 
