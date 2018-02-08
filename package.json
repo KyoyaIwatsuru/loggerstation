@@ -1,6 +1,6 @@
 {
   "name": "Arfled",
-  "version": "0.0.1",
+  "version": "0.3.0",
   "description": "Ability Recognition Framework for Learning and EDucation",
   "main": "main.js",
   "author": "Shoya Ishimaru",
@@ -13,8 +13,8 @@
     },
     "build": "webpack --progress --optimize-minimize && cross-os _pyinstaller && cross-os _electron",
     "_pyinstaller": {
-      "darwin": "pyinstaller arfled-mac.spec --distpath pyinstaller-dist --workpath pyinstaller-build --clean --noconsole",
-      "win32": "pyinstaller arfled-win.spec --distpath pyinstaller-dist --workpath pyinstaller-build --clean --noconsole"
+      "darwin": "pyinstaller arfled-mac.spec --distpath=pyinstaller-dist --workpath=pyinstaller-build --clean --noconsole",
+      "win32": "pyinstaller arfled-win.spec --distpath=pyinstaller-dist --workpath=pyinstaller-build --clean --noconsole"
     },
     "_electron": {
       "darwin": "electron-packager . Arfled --out=dist --platform=darwin --arch=x64 --overwrite --prune=true --icon=app/assets/static/img/icon.icns --ignore=plugins --ignore=pyinstaller-build --ignore=pyinstaller-dist/arfled-win",

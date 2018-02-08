@@ -38,32 +38,19 @@ class StreamViewHandler(tornado.web.RequestHandler):
 
 
 class RecordingRequestHandler(tornado.web.RequestHandler):
-
     def get(self, query="status"):
         self.set_header("Access-Control-Allow-Origin", "*")
         if query == "start":
-            if ArfledRecorder().start_reocrding():
-                self.write("succeeded")
-            else:
-                self.write("failure")
+            return self.write(json.dumps(ArfledRecorder().start_reocrding()))
         elif query == "stop":
-            if ArfledRecorder().stop_recording():
-                self.write("succeeded")
-            else:
-                self.write("failure")
+            return self.write(json.dumps(ArfledRecorder().stop_recording()))
         elif query == "capture":
-            if ArfledRecorder().capture():
-                self.write("succeeded")
-            else:
-                self.write("failure")
+            return self.write(json.dumps(ArfledRecorder().capture()))
         elif query == "artifact":
-            data = self.get_argument("data", "")
-            if ArfledRecorder().artifact(data):
-                self.write("succeeded")
-            else:
-                self.write("failure")
+            return self.write(json.dumps(ArfledRecorder().artifact(arguments=self.request.arguments)))
         else:
-            self.write(json.dumps({"is_recording": ArfledRecorder().is_recording}))
+            self.write(json.dumps({"response": "succeeded",
+                                   "is_recording": ArfledRecorder().is_recording}))
 
 
 class Application(tornado.web.Application):

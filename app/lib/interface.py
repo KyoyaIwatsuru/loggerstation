@@ -43,32 +43,35 @@ class ArfledRecorder(metaclass=Singleton):
         with open(os.path.join(self.recording_dir, "artifact.csv"), "w") as f:
             f.write("#timestamp,label\n")
         self.capture()
-        return True
+        return {"response": "succeeded"}
 
     def stop_recording(self):
         if not self.is_recording:
-            return False
+            return {"response": "failure",
+                    "message": "Recording is not started yet."}
         self.is_recording = False
-        return True
+        return {"response": "succeeded"}
 
     def capture(self):
         if not self.is_recording:
-            return False
+            return {"response": "failure",
+                    "message": "Recording is not started yet."}
 
         self.click_count += 1
         img = ImageGrab.grab()
         img.save(os.path.join(self.recording_dir, str(self.click_count).zfill(3)+"_back.png"))
         with open(os.path.join(self.recording_dir, "capture.csv"), "a") as f:
             f.write("%d,%s,%d\n" % (dt.utcnow().timestamp()*1000, dt.strftime(dt.now(), "%Y-%m-%d_%H-%M-%S.%f"), self.click_count))
-        return True
+        return {"response": "succeeded"}
 
-    def artifact(self, data):
+    def artifact(self, arguments):
         if not self.is_recording:
-            return False
+            return {"response": "failure",
+                    "message": "Recording is not started yet."}
 
         with open(os.path.join(self.recording_dir, "artifact.csv"), "a") as f:
-            f.write("%d,%s\n" % (dt.utcnow().timestamp()*1000, data))
-        return True
+            f.write("%d,%s\n" % (dt.utcnow().timestamp()*1000, str(arguments)))
+        return {"response": "succeeded"}
 
     def write_to(self, name, data, flash=False):
         if flash:
