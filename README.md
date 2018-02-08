@@ -2,22 +2,28 @@
 
 ## How to run this software
 
-Download an executable file from [Release Page](https://github.com/shoya140/ARFLED2/releases) or run ``$npm run start``
+Download an executable file from [Release Page](https://github.com/shoya140/ARFLED2/releases) or
+```
+$ git clone https://github.com/shoya140/Arfled.git
+$ cd Arfled
+
+$ conda env create --file conda.yaml  # py35 will be created
+$ source activate py35
+
+$ npm install
+$ npm run
+```
 
 ## How to install community plugins
 
-Copy the plugin into a ``plugins`` directory. Package Manager is on the roadmap :)
+Copy the plugin into a ``plugins`` directory.
+* https://github.com/shoya140/tobii-pro
+* https://github.com/shoya140/tobii-4c
+* https://github.com/shoya140/smi-redn
 
 ## How to develop a plugin
 
-```
-.
-├── README.md
-├── interface.json
-└── main.py
-```
-
-Minimum requirements for a plugin are ``interface.json`` and ``main.py``.
+As shown in [a sample plugin](https://github.com/shoya140/Arfled/tree/master/plugins/sample), minimum requirements are ``interface.json`` and ``main.py``.
 
 **interface.json**
 
@@ -44,7 +50,7 @@ and following web socket endpoints:
 * ``ws://localhost:8765/sample/raw/``
 * ``ws://localhost:8765/sample/filtered/``
 
-and following file:
+and following log file:
 
 * ``~/arfled/%Y-%m-%d_%H-%M-%S.%f/sample_raw.csv``
 
@@ -54,15 +60,15 @@ and following file:
 import os
 import sys
 
-cd = os.path.dirname(__file__)
-sys.path.append(os.path.join(cd, "../../app/lib/"))
+sys.path.append(os.path.join(os.path.dirname(__file__), "../../app/lib/"))
 from lib import ArfledPlugin
 from lib import ArfledRecorder
 
 class SamplePlugin(ArfledPlugin):
 
     def __init__(self):
-        super().__init__(interface_path=os.path.join(cd, "interface.json"))
+        self.cd = os.path.dirname(__file__)
+        super().__init__(interface_path=os.path.join(self.cd, "interface.json"))
 
     def connect(self):
         super().connect()
@@ -84,5 +90,3 @@ class SamplePlugin(ArfledPlugin):
         # Codes fo filtering data
         self.stream("filtered", data)
 ```
-
-Minimum requirements for a plugin is ``interface.json`` and ``main.py``. Please see [plugins/sample](/plugins/sample/)
