@@ -20,6 +20,7 @@ Copy the plugin into a ``plugins`` directory.
 * https://github.com/shoya140/tobii-pro
 * https://github.com/shoya140/tobii-4c
 * https://github.com/shoya140/smi-redn
+* https://github.com/shoya140/gaze-streamer
 
 ## How to develop a plugin
 

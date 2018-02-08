@@ -13,10 +13,12 @@
     <table class="table">
       <tbody>
         {% for key, item in docs.items() %}
-        <tr>
-          <td>{{ key }}</td>
-          <td align="right"><button type="button" class="btn btn-outline-primary button-connect" data-id="{{ key }}">Connect</button></td>
-        </tr>
+          {% if "connect" in " ".join(item["request"]) %}
+            <tr>
+              <td>{{ key }}</td>
+              <td align="right"><button type="button" class="btn btn-outline-primary button-connect" data-id="{{ key }}">Connect</button></td>
+            </tr>
+          {% end %}
         {% end %}
         <tr>
           <td><span class="text-success">Data Recording</span></td>
