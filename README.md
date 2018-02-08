@@ -73,13 +73,17 @@ class SamplePlugin(ArfledPlugin):
         super().__init__(interface_path=os.path.join(self.cd, "interface.json"))
 
     def connect(self):
-        super().connect()
+        check = super().connect()
+        if check["response"] != "succeeded":
+            return check
 
         # codes for connecting a sensor ....
         return True
 
     def disconnect(self):
-        super.disconnect()
+        check = super().disconnect()
+        if check["response"] != "succeeded":
+            return check
 
         # codes for connecting a sensor ....
         return True
