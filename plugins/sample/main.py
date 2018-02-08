@@ -19,12 +19,12 @@ class SamplePlugin(ArfledPlugin):
         super().connect()
         self.sensor = SampleSensor(callback=self.on_raw_event)
         self.sensor.start()
-        return True
+        return {"response": "succeeded"}
 
     def disconnect(self):
         super().disconnect()
         self.sensor.stop()
-        return True
+        return {"response": "succeeded"}
 
     def on_raw_event(self, data):
         super().stream("raw", data)

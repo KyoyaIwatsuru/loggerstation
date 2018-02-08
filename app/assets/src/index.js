@@ -55,24 +55,24 @@ $(function() {
         b.prop("disabled", true);
         if (b.text() == "Connect") {
             $.get('http://localhost:8765/'+b.data('id')+'/connect/', function(data, status, xhr) {
-                if (data == "succeeded") {
+                if (data["response"] == "succeeded") {
                     changeButtonState(b, "Disconnect");
                     n_connected += 1
                     updateRecordingButtonState();
                 } else {
                     b.prop("disabled", false);
                 }
-            });
+            }, "json");
         } else {
             $.get('http://localhost:8765/'+b.data('id')+'/disconnect/', function(data, status, xhr) {
-                if (data == "succeeded") {
+                if (data["response"] == "succeeded") {
                     changeButtonState(b, "Connect");
                     n_connected -= 1
                     updateRecordingButtonState();
                 } else {
                     b.prop("disabled", false);
                 }
-            });
+            }, "json");
         }
     });
 
@@ -81,7 +81,7 @@ $(function() {
         b.prop("disabled", true);
         if (b.text() == "Start") {
             $.get('http://localhost:8765/recording/start/', function(data, status, xhr) {
-                if (data == "succeeded") {
+                if (data["response"] == "succeeded") {
                     b.prop("disabled", false);
                     $(".button-connect").prop("disabled", true);
                     b.text("Stop");
@@ -89,10 +89,10 @@ $(function() {
                 } else {
                     b.prop("disabled", false);
                 }
-            });
+            }, "json");
         } else {
             $.get('http://localhost:8765/recording/stop/', function(data, status, xhr) {
-                if (data == "succeeded") {
+                if (data["response"] == "succeeded") {
                     b.prop("disabled", false);
                     $(".button-connect").prop("disabled", false);
                     b.text("Start");
@@ -100,7 +100,7 @@ $(function() {
                 } else {
                     b.prop("disabled", false);
                 }
-            });
+            }, "json");
         }
     });
 });

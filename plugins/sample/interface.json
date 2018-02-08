@@ -1,7 +1,7 @@
 {
     "name": "sample",
     "description": "Sample code for Arfled plugin",
-    "apis": ["connect", "disconnect"],
+    "apis": ["connect", "disconnect", "status"],
     "streams": ["raw"],
     "recording_files": [
         ["sample_raw.csv", "#timestamp,value"]

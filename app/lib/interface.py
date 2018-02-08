@@ -101,28 +101,49 @@ class ArfledPlugin(metaclass=Singleton):
         self.recording_files = interface["recording_files"]
         self.is_supported = True
         self.is_connected = False
-        for m in [x for x in inspect.getmembers(self) if x[0] in interface["apis"]]:
+        for m in [x for x in inspect.getmembers(self) if x[0] in interface["apis"] and x[0] != "status"]:
             self.request_handlers[m[0]] = type(self.name.title()+m[0].title()+"RequestHandler", (RequestHandler, ), {"method": m[1]})
         for s in interface["streams"]:
             self.listeners[s] = []
             self.web_socket_handlers[s] = type(self.name.title()+s.title()+"WebSocketHandler", (WebSocketHandler, ), {"listeners": self.listeners[s]})
-        self.request_handlers["status"] = type(self.name.title()+"StatusRequestHandler", (StatusRequestHandler, ), {"method": self.status})
+        if "status" in interface["apis"]:
+            self.request_handlers["status"] = type(self.name.title()+"StatusRequestHandler", (StatusRequestHandler, ), {"method": self.status})
 
     def connect(self):
-        if (not self.is_supported) or self.is_connected:
-            return False
+        if not self.is_supported:
+            return {"response": "failure",
+                    "message": "The device is not supported."}
+        if self.is_connected:
+            return {"response": "failure",
+                    "message": "The device is already connected."}
+
         ArfledRecorder().recording_files.extend(self.recording_files)
         self.is_connected = True
 
     def disconnect(self):
+        if not self.is_supported:
+            return {"response": "failure",
+                    "message": "The device is not supported."}
         if not self.is_connected:
-            return False
+            return {"response": "failure",
+                    "message": "The device is not connected."}
+
         for rf in self.recording_files:
             ArfledRecorder().recording_files.remove(rf)
         self.is_connected = False
 
+    def calibrate(self):
+        if not self.is_supported:
+            return {"response": "failure",
+                    "message": "The device is not supported."}
+        if not self.is_connected:
+            return {"response": "failure",
+                    "message": "The device is not connected."}
+
     def status(self):
-        return {"is_connected": self.is_connected}
+        return {"response": "succeeded",
+                "is_connected": self.is_connected,
+                "is_supported": self.is_supported}
 
     def stream(self, name, data):
         handler = self.web_socket_handlers[name]
@@ -141,12 +162,9 @@ class RequestHandler(tornado.web.RequestHandler):
     def get(self, query=""):
         self.set_header("Access-Control-Allow-Origin", "*")
         try:
-            if self.method():  # is defined in Plugin class
-                self.write("succeeded")
-            else:
-                self.write("failure")
+            self.write(json.dumps(self.method()))
         except Exception as e:  # noqa
-            self.write("error " + str(e))
+            self.write(json.dumps({"response": "error", "message": str(e)}))
             print(e)
 
 
