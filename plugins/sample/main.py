@@ -15,14 +15,20 @@ class SamplePlugin(ArfledPlugin):
         self.cd = os.path.dirname(__file__)
         super().__init__(interface_path=os.path.join(self.cd, "interface.json"))
 
-    def connect(self):
-        super().connect()
+    def connect(self, arguments):
+        check = super().connect()
+        if check["response"] != "succeeded":
+            return check
+
         self.sensor = SampleSensor(callback=self.on_raw_event)
         self.sensor.start()
         return {"response": "succeeded"}
 
-    def disconnect(self):
-        super().disconnect()
+    def disconnect(self, arguments):
+        check = super().disconnect()
+        if check["response"] != "succeeded":
+            return check
+
         self.sensor.stop()
         return {"response": "succeeded"}
 

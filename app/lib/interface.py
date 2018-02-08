@@ -119,6 +119,7 @@ class ArfledPlugin(metaclass=Singleton):
 
         ArfledRecorder().recording_files.extend(self.recording_files)
         self.is_connected = True
+        return {"response": "succeeded"}
 
     def disconnect(self):
         if not self.is_supported:
@@ -131,6 +132,7 @@ class ArfledPlugin(metaclass=Singleton):
         for rf in self.recording_files:
             ArfledRecorder().recording_files.remove(rf)
         self.is_connected = False
+        return {"response": "succeeded"}
 
     def calibrate(self):
         if not self.is_supported:
@@ -139,6 +141,7 @@ class ArfledPlugin(metaclass=Singleton):
         if not self.is_connected:
             return {"response": "failure",
                     "message": "The device is not connected."}
+        return {"response": "succeeded"}
 
     def status(self):
         return {"response": "succeeded",
@@ -162,7 +165,15 @@ class RequestHandler(tornado.web.RequestHandler):
     def get(self, query=""):
         self.set_header("Access-Control-Allow-Origin", "*")
         try:
-            self.write(json.dumps(self.method()))
+            self.write(json.dumps(self.method(arguments=self.request.arguments)))
+        except Exception as e:  # noqa
+            self.write(json.dumps({"response": "error", "message": str(e)}))
+            print(e)
+
+    def post(self, query=""):
+        self.set_header("Access-Control-Allow-Origin", "*")
+        try:
+            self.write(json.dumps(self.method(arguments=json.loads(self.request.body))))
         except Exception as e:  # noqa
             self.write(json.dumps({"response": "error", "message": str(e)}))
             print(e)

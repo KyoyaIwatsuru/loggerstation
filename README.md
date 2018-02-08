@@ -21,6 +21,7 @@ Copy the plugin into a ``plugins`` directory.
 * https://github.com/shoya140/tobii-4c
 * https://github.com/shoya140/smi-redn
 * https://github.com/shoya140/gaze-streamer
+* https://github.com/shoya140/mcq-confidence
 
 ## How to develop a plugin
 

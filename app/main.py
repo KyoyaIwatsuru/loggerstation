@@ -133,8 +133,6 @@ def main():
 
     print(">> Application is running. Please access to http://"
           + hostname + ":" + str(port), flush=True)
-    if options.debug:
-        print("routes:", docs)
 
     server = tornado.httpserver.HTTPServer(Application(handlers))
     server.listen(options.port)
