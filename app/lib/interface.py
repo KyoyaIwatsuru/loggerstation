@@ -73,8 +73,8 @@ class ArfledRecorder(metaclass=Singleton):
             f.write("%d,%s\n" % (dt.utcnow().timestamp()*1000, str(arguments)))
         return {"response": "succeeded"}
 
-    def write_to(self, name, data, flash=False):
-        if flash:
+    def write_to(self, name, data, flush=True):
+        if flush:
             with open(os.path.join(self.recording_dir, name), "a") as f:
                 f.write(data+"\n")
         else:

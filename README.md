@@ -91,7 +91,7 @@ class SamplePlugin(ArfledPlugin):
     def on_raw_event(self, data):
         self.stream("raw", data)
         if ArfledRecorder().is_recording:
-            ArfledRecorder().write_to("sample_raw.csv", data)
+            ArfledRecorder().write_to("sample_raw.csv", data, flush=False)
 
         # Codes fo filtering data
         self.stream("filtered", data)

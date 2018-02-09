@@ -35,4 +35,4 @@ class SamplePlugin(ArfledPlugin):
     def on_raw_event(self, data):
         super().stream("raw", data)
         if ArfledRecorder().is_recording:
-            ArfledRecorder().write_to("sample_raw.csv", data, flash=False)
+            ArfledRecorder().write_to("sample_raw.csv", data, flush=False)
