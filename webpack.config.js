@@ -1,5 +1,6 @@
 const path = require('path');
 const glob_entries = require('webpack-glob-entries')
+const ExtractTextPlugin = require("extract-text-webpack-plugin");
 
 module.exports = {
     // context: path.resolve(__dirname, './app/assets/src'),
@@ -19,11 +20,22 @@ module.exports = {
         rules: [
             {
                 test: /\.scss$/,
-                use: ['style-loader', 'css-loader', 'sass-loader']
+                use: ExtractTextPlugin.extract({
+                    fallback: "style-loader",
+                    use: [
+                        'css-loader',
+                        'sass-loader'
+                    ]
+                })
             },
             {
                 test: /\.css$/,
-                use: ['style-loader', 'css-loader']
+                use: ExtractTextPlugin.extract({
+                    fallback: "style-loader",
+                    use: [
+                        'css-loader',
+                    ]
+                })
             },
             {
                 test: /\.js$/,
@@ -42,6 +54,11 @@ module.exports = {
                 use: ['url-loader']
             }
         ]
-    }
-
+    },
+    plugins: [
+        new ExtractTextPlugin({
+            filename: '[name].css',
+            allChunks: true
+        })
+    ]
 };

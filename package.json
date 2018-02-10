@@ -32,6 +32,7 @@
     "css-loader": "^0.28.4",
     "electron": "1.7.10",
     "electron-packager": "^10.1.1",
+    "extract-text-webpack-plugin": "^3.0.2",
     "file-loader": "^0.11.2",
     "node-sass": "^4.5.3",
     "sass-loader": "^6.0.6",

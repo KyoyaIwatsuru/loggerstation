@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 
 {% block head %}
-  <script src="{{ static_url('_dist/stream.js') }}"></script>
+  <link rel="stylesheet" type="text/css" href="/assets/_dist/stream.css">
 {% end %}
 
 {% block content %}
@@ -11,6 +11,7 @@
   <div class="content">
     <p id="debug-text"></p>
   </div>
+  <script src="{{ static_url('_dist/stream.js') }}"></script>
   <script type="application/javascript">
   $(function() {
     var ws = new WebSocket("{{ url }}");
