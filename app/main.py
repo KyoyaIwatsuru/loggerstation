@@ -38,8 +38,12 @@ class StreamViewHandler(tornado.web.RequestHandler):
 
 
 class RecordingRequestHandler(tornado.web.RequestHandler):
-    def get(self, query="status"):
+    def set_default_headers(self):
         self.set_header("Access-Control-Allow-Origin", "*")
+        self.set_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
+        self.set_header("Access-Control-Allow-Headers", "x-requested-with, origin, x-csrftoken, content-type, accept")
+
+    def get(self, query="status"):
         if query == "start":
             return self.write(json.dumps(ArfledRecorder().start_reocrding()))
         elif query == "stop":

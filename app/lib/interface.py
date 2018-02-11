@@ -158,15 +158,23 @@ class ArfledPlugin(metaclass=Singleton):
 
 class StatusRequestHandler(tornado.web.RequestHandler):
 
-    def get(self):
+    def set_default_headers(self):
         self.set_header("Access-Control-Allow-Origin", "*")
+        self.set_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
+        self.set_header("Access-Control-Allow-Headers", "x-requested-with, origin, x-csrftoken, content-type, accept")
+
+    def get(self):
         self.write(json.dumps(self.method()))
 
 
 class RequestHandler(tornado.web.RequestHandler):
 
-    def get(self, query=""):
+    def set_default_headers(self):
         self.set_header("Access-Control-Allow-Origin", "*")
+        self.set_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
+        self.set_header("Access-Control-Allow-Headers", "x-requested-with, origin, x-csrftoken, content-type, accept")
+
+    def get(self, query=""):
         try:
             self.write(json.dumps(self.method(arguments=self.request.arguments)))
         except Exception as e:  # noqa
@@ -174,12 +182,15 @@ class RequestHandler(tornado.web.RequestHandler):
             print(e)
 
     def post(self, query=""):
-        self.set_header("Access-Control-Allow-Origin", "*")
         try:
             self.write(json.dumps(self.method(arguments=json.loads(self.request.body))))
         except Exception as e:  # noqa
             self.write(json.dumps({"response": "error", "message": str(e)}))
             print(e)
+
+    def options(self):
+        self.set_status(204)
+        self.finish()
 
 
 class WebSocketHandler(tornado.websocket.WebSocketHandler):
