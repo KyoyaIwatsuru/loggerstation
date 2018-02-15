@@ -183,7 +183,7 @@ class RequestHandler(tornado.web.RequestHandler):
 
     def post(self, query=""):
         try:
-            self.write(json.dumps(self.method(arguments=json.loads(self.request.body))))
+            self.write(json.dumps(self.method(arguments=json.loads(self.request.body.decode("utf-8")))))
         except Exception as e:  # noqa
             self.write(json.dumps({"response": "error", "message": str(e)}))
             print(e)
