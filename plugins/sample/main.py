@@ -17,7 +17,7 @@ class SamplePlugin(ArfledPlugin):
 
     def connect(self, arguments):
         check = super().connect()
-        if check["response"] != "succeeded":
+        if check["response"] != "":
             return check
 
         self.sensor = SampleSensor(callback=self.on_raw_event)
@@ -26,7 +26,7 @@ class SamplePlugin(ArfledPlugin):
 
     def disconnect(self, arguments):
         check = super().disconnect()
-        if check["response"] != "succeeded":
+        if check["response"] != "":
             return check
 
         self.sensor.stop()

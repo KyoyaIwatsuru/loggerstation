@@ -74,7 +74,7 @@ class SamplePlugin(ArfledPlugin):
 
     def connect(self):
         check = super().connect()
-        if check["response"] != "succeeded":
+        if check["response"] != "":
             return check
 
         # codes for connecting a sensor ....
@@ -82,7 +82,7 @@ class SamplePlugin(ArfledPlugin):
 
     def disconnect(self):
         check = super().disconnect()
-        if check["response"] != "succeeded":
+        if check["response"] != "":
             return check
 
         # codes for connecting a sensor ....

@@ -117,25 +117,25 @@ class ArfledPlugin(metaclass=Singleton):
             return {"response": "failure",
                     "message": "The device is not supported."}
         if self.is_connected:
-            return {"response": "failure",
+            return {"response": "succeeded",
                     "message": "The device is already connected."}
 
         ArfledRecorder().recording_files.extend(self.recording_files)
         self.is_connected = True
-        return {"response": "succeeded"}
+        return {"response": ""}
 
     def disconnect(self):
         if not self.is_supported:
             return {"response": "failure",
                     "message": "The device is not supported."}
         if not self.is_connected:
-            return {"response": "failure",
-                    "message": "The device is not connected."}
+            return {"response": "succeeded",
+                    "message": "The device is already disconnected."}
 
         for rf in self.recording_files:
             ArfledRecorder().recording_files.remove(rf)
         self.is_connected = False
-        return {"response": "succeeded"}
+        return {"response": ""}
 
     def calibrate(self):
         if not self.is_supported:
@@ -144,7 +144,7 @@ class ArfledPlugin(metaclass=Singleton):
         if not self.is_connected:
             return {"response": "failure",
                     "message": "The device is not connected."}
-        return {"response": "succeeded"}
+        return {"response": ""}
 
     def status(self):
         return {"response": "succeeded",
