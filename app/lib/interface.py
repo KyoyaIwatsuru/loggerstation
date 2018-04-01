@@ -46,14 +46,11 @@ class ArfledRecorder(metaclass=Singleton):
         return {"response": "succeeded"}
 
     def stop_recording(self):
-        if not self.is_recording:
-            return {"response": "failure",
-                    "message": "Recording is not started yet."}
         self.is_recording = False
         return {"response": "succeeded"}
 
     def capture(self):
-        if not self.is_recording:
+        if self.recording_dir == "":
             return {"response": "failure",
                     "message": "Recording is not started yet."}
 
@@ -65,7 +62,7 @@ class ArfledRecorder(metaclass=Singleton):
         return {"response": "succeeded"}
 
     def artifact(self, arguments):
-        if not self.is_recording:
+        if self.recording_dir == "":
             return {"response": "failure",
                     "message": "Recording is not started yet."}
 
