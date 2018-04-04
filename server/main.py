@@ -27,7 +27,7 @@ class IndexRequestHandler(tornado.web.RequestHandler):
         self.set_header("Access-Control-Allow-Headers", "x-requested-with, origin, x-csrftoken, content-type, accept")
 
     def get(self):
-        self.write(json.dumps(docs))
+        self.write(json.dumps({"devices": docs}))
 
 
 class RecordingRequestHandler(tornado.web.RequestHandler):

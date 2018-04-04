@@ -11,20 +11,21 @@
       <a class="navbar-brand" href="#">Arfled Plugins</a>
       <a href="/templates/docs.html" target="_blank"><i class="material-icons md-light">settings</i></a>
     </nav>
-    <div class="content">
+    <div class="content" id="app">
       <table class="table">
         <tbody>
-          {% for key, item in docs.items() %}
-            {% if "connect" in " ".join(item["request"]) %}
-              <tr>
-                <td>{{ key }}</td>
-                <td align="right"><button type="button" class="btn btn-outline-primary button-connect" data-id="{{ key }}">Connect</button></td>
-              </tr>
-            {% end %}
-          {% end %}
+          <tr v-for="(device, index) in devices">
+            <td>{{ device.name }}</td>
+            <td align="right">
+              <button v-if="device.isConnected" v-on:click="disconnect(index)" v-bind:disabled="device.isDisabled" class="btn btn-primary button-connect">Disconnect</button>
+              <button v-else v-on:click="connect(index)" v-bind:disabled="device.isDisabled" class="btn btn-outline-primary button-connect">Connect</button>
+            </td>
+          </tr>
           <tr>
             <td><span class="text-success">Data Recording</span></td>
-            <td align="right"><button type="button" class="btn btn-outline-success button-recording">Start</button></td>
+            <td align="right">
+              <button v-if="recording.isRecording" v-on:click="stopRecording" v-bind:disabled="recording.isDisabled" class="btn btn-success button-recording">Stop</button>
+              <button v-else v-on:click="startRecording" v-bind:disabled="recording.isDisabled" class="btn btn-outline-success button-recording">Start</button>
           </tr>
         </tbody>
       </table>

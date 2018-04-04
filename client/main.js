@@ -6,15 +6,15 @@ const { app, BrowserWindow, protocol} = require('electron');
 
 var spawn = require('child_process').spawn;
 var cmd = ''; var args = [];
-if (process.env.DEV_MODE) {
-  cmd = 'python';
-  args = ['-u', path.join(__dirname, '..', 'server', 'main.py'), '--debug=True'];
-} else {
+if (process.env.NODE_ENV === "production") {
   if (process.platform == 'darwin') {
       cmd = process.resourcesPath + '/arfled-mac';
   } else {
       cmd = process.resourcesPath + '/arfled-win.exe';
   }
+} else {
+  cmd = 'python';
+  args = ['-u', path.join(__dirname, '..', 'server', 'main.py'), '--debug=True'];
 }
 var arfledProcess = spawn(cmd, args, {detached: false});
 arfledProcess.stdout.setEncoding('utf-8');

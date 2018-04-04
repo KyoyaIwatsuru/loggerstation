@@ -59,5 +59,10 @@ module.exports = {
             filename: '[name].css',
             allChunks: true
         })
-    ]
+    ],
+    resolve: {
+      alias: {
+        vue: 'vue/dist/vue.js'
+      }
+    }
 };
