@@ -42,6 +42,10 @@ app.on('ready', function() {
 
 app.on('ready', function() {
 
+  if (process.env.NODE_ENV !== 'production') {
+    require('vue-devtools').install()
+  }
+
   var mainWindow = new BrowserWindow({
       width: 400,
       height: 600,
