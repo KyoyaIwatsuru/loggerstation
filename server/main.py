@@ -18,6 +18,7 @@ from interface import ArfledRecorder
 define("port", default=8765, help="run on the given port", type=int)
 define("debug", default=False, help="autoreload for debug", type=bool)
 docs = {}
+devices = {}
 
 
 class IndexRequestHandler(tornado.web.RequestHandler):
@@ -27,7 +28,8 @@ class IndexRequestHandler(tornado.web.RequestHandler):
         self.set_header("Access-Control-Allow-Headers", "x-requested-with, origin, x-csrftoken, content-type, accept")
 
     def get(self):
-        self.write(json.dumps({"devices": docs}))
+        ds = {d: {"is_connected": p.is_connected, "is_supported": p.is_supported} for d, p in devices.items()}
+        self.write(json.dumps({"docs": docs, "devices": ds, "is_recording": ArfledRecorder().is_recording}))
 
 
 class RecordingRequestHandler(tornado.web.RequestHandler):
@@ -109,6 +111,8 @@ def main():
                 for k, v in p.web_socket_handlers.items():
                     handlers.append((r"/"+p.name+"/"+k+"/?", v))
                     docs[p.name]["web_socket"].append("ws://"+hostname+":"+str(port)+"/"+p.name+"/"+k+"/")
+                if "connect" in p.request_handlers.keys():
+                    devices[p.name] = p
             module_loaded.append(s[0])
 
     # Start tornado server
