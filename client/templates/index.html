@@ -1,0 +1,34 @@
+<html>
+  <head>
+    <meta charaset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="/assets/static/iconfont/material-icons.css">
+    <link rel="stylesheet" type="text/css" href="/assets/_dist/index.css">
+  </head>
+  <body>
+    <nav class="navbar fixed-top navbar-dark bg-primary">
+      <a class="navbar-brand" href="#">Arfled Plugins</a>
+      <a href="/templates/docs.html" target="_blank"><i class="material-icons md-light">settings</i></a>
+    </nav>
+    <div class="content">
+      <table class="table">
+        <tbody>
+          {% for key, item in docs.items() %}
+            {% if "connect" in " ".join(item["request"]) %}
+              <tr>
+                <td>{{ key }}</td>
+                <td align="right"><button type="button" class="btn btn-outline-primary button-connect" data-id="{{ key }}">Connect</button></td>
+              </tr>
+            {% end %}
+          {% end %}
+          <tr>
+            <td><span class="text-success">Data Recording</span></td>
+            <td align="right"><button type="button" class="btn btn-outline-success button-recording">Start</button></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <script src="/assets/_dist/index.js"></script>
+  </body>
+</html>

@@ -1,24 +1,20 @@
 {
   "name": "Arfled",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Ability Recognition Framework for Learning and EDucation",
   "main": "main.js",
   "author": "Shoya Ishimaru",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "start": "cross-os _start",
-    "_start": {
-      "darwin": "concurrent \"webpack -w\" \"cross-env DEV_MODE=True electron .\"",
-      "win32": "concurrent \"webpack -w\" \"cross-env DEV_MODE=True electron .\""
-    },
-    "build": "webpack --progress --optimize-minimize && cross-os _pyinstaller && cross-os _electron",
+    "start": "concurrently \"webpack -w --config client/webpack.config.js\" \"cross-env DEV_MODE=True electron client/main.js\"",
+    "build": "webpack --progress --optimize-minimize --config client/webpack.config.js && cross-os _pyinstaller && cross-os _electron",
     "_pyinstaller": {
       "darwin": "pyinstaller arfled-mac.spec --distpath=pyinstaller-dist --workpath=pyinstaller-build --clean --noconsole",
       "win32": "pyinstaller arfled-win.spec --distpath=pyinstaller-dist --workpath=pyinstaller-build --clean --noconsole"
     },
     "_electron": {
-      "darwin": "electron-packager . Arfled --out=dist --platform=darwin --arch=x64 --overwrite --prune=true --icon=app/assets/static/img/icon.icns --ignore=plugins --ignore=pyinstaller-build --ignore=pyinstaller-dist/arfled-win",
-      "win32": "electron-packager . Arfled --out=dist --platform=win32 --arch=x64 --overwrite --prune=true --icon=app/assets/static/img/icon.ico --ignore=plugins --ignore=pyinstaller-build --ignore=pyinstaller-dist/arfled-mac"
+      "darwin": "electron-packager client Arfled --out=dist --platform=darwin --arch=x64 --overwrite --prune=true --icon=client/assets/static/img/icon.icns --extra-resource=pyinstaller-dist/arfled-mac",
+      "win32": "electron-packager client Arfled --out=dist --platform=win32 --arch=x64 --overwrite --prune=true --icon=client/assets/static/img/icon.ico --extra-resource=pyinstaller-dist/arfled-win"
     },
     "conda": "conda env export | grep -v '^prefix: ' > conda.yaml"
   },
@@ -39,6 +35,7 @@
     "style-loader": "^0.18.2",
     "url-loader": "^0.5.9",
     "webpack": "^3.4.1",
+    "webpack-dev-server": "^3.1.1",
     "webpack-glob-entries": "^1.0.1"
   },
   "dependencies": {

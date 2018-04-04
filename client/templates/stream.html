@@ -1,0 +1,26 @@
+<html>
+  <head>
+    <meta charaset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="/assets/static/iconfont/material-icons.css">
+    <link rel="stylesheet" type="text/css" href="/assets/_dist/stream.css">
+  </head>
+  <body>
+    <nav class="navbar fixed-top navbar-dark bg-primary">
+      <a class="navbar-brand" href="#">{{ url }}</a>
+    </nav>
+    <div class="content">
+      <p id="debug-text"></p>
+    </div>
+    <script src="/assets/_dist/stream.js"></script>
+    <script type="application/javascript">
+    $(function() {
+      var ws = new WebSocket("{{ url }}");
+      ws.onmessage = function(e) {
+        $("#debug-text").prepend(e.data+"<br/>");
+      }
+    });
+    </script>
+  </body>
+</html>

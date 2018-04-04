@@ -3,17 +3,16 @@ const glob_entries = require('webpack-glob-entries')
 const ExtractTextPlugin = require("extract-text-webpack-plugin");
 
 module.exports = {
-    // context: path.resolve(__dirname, './app/assets/src'),
-    entry: glob_entries(path.resolve(__dirname, './app/assets/src/*.js')),
+    entry: glob_entries(path.resolve(__dirname, './assets/src/*.js')),
 
     output: {
-        path: path.resolve(__dirname, './app/assets/_dist'),
+        path: path.resolve(__dirname, './assets/_dist'),
         filename: '[name].js',
         publicPath: '/assets/_dist',
     },
 
     devServer: {
-        contentBase: './app',
+        contentBase: './',
     },
 
     module: {

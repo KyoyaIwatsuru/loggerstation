@@ -12,29 +12,22 @@ import tornado.ioloop
 from tornado.options import define, options
 from importlib.machinery import SourceFileLoader
 
-sys.path.append(os.path.join(os.path.dirname(__file__), "lib"))
-from lib import ArfledPlugin  # noqa
-from lib import ArfledRecorder  # noqa
+from interface import ArfledPlugin
+from interface import ArfledRecorder
 
 define("port", default=8765, help="run on the given port", type=int)
 define("debug", default=False, help="autoreload for debug", type=bool)
 docs = {}
 
 
-class IndexViewHandler(tornado.web.RequestHandler):
+class IndexRequestHandler(tornado.web.RequestHandler):
+    def set_default_headers(self):
+        self.set_header("Access-Control-Allow-Origin", "*")
+        self.set_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
+        self.set_header("Access-Control-Allow-Headers", "x-requested-with, origin, x-csrftoken, content-type, accept")
+
     def get(self):
-        self.render("index.html", docs=docs)
-
-
-class DocsViewHandler(tornado.web.RequestHandler):
-    def get(self):
-        self.render("docs.html", docs=docs)
-
-
-class StreamViewHandler(tornado.web.RequestHandler):
-    def get(self):
-        url = self.get_argument("url")
-        self.render("stream.html", url=url)
+        self.write(json.dumps(docs))
 
 
 class RecordingRequestHandler(tornado.web.RequestHandler):
@@ -99,9 +92,7 @@ def main():
     # Dynamic plugin loading
 
     handlers = [
-        (r"/", IndexViewHandler),
-        (r"/docs/?", DocsViewHandler),
-        (r"/stream/?", StreamViewHandler),
+        (r"/", IndexRequestHandler),
         (r"/recording/(\w+)/?", RecordingRequestHandler)
     ]
 
