@@ -3,9 +3,9 @@
 block_cipher = None
 
 
-a = Analysis(['app/main.py'],
+a = Analysis(['server/main.py'],
              binaries=[],
-             datas=[('app/templates/', 'templates'), ('app/assets/', 'assets'), ('plugins/', 'plugins')],
+             datas=[('plugins/', 'plugins')],
              hiddenimports=['numpy', 'sklearn'],
              hookspath=['pyinstaller-hooks'],
              runtime_hooks=[],
