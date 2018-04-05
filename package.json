@@ -46,7 +46,6 @@
     "url-loader": "^0.5.9",
     "vue-devtools": "^3.1.9",
     "webpack": "^3.4.1",
-    "webpack-dev-server": "^3.1.1",
     "webpack-glob-entries": "^1.0.1"
   },
   "dependencies": {
