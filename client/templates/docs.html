@@ -10,31 +10,34 @@
     <nav class="navbar fixed-top navbar-dark bg-primary">
       <a class="navbar-brand" href="#">Arfled Documents</a>
     </nav>
-    <div class="content">
-    <div id="response-alert" class="alert alert-success" role="alert" style="display:none">
-      <span id="request-url"></span><br>&gt;&gt;&nbsp;<strong id="request-response"></strong>
-    </div>
-    <h3>Recording</h3>
-    <p>Recording</p>
-    <ul>
-      <li><a href="#" class="docs-request" data-id="http://localhost:8765/recording/start">http://localhost:8765/recording/start</a></li>
-      <li><a href="#" class="docs-request" data-id="http://localhost:8765/recording/stop">http://localhost:8765/recording/stop</a></li>
-      <li><a href="#" class="docs-request" data-id="http://localhost:8765/recording/capture">http://localhost:8765/recording/capture</a></li>
-      <li><a href="#" class="docs-request" data-id="http://localhost:8765/recording/artifact?label=1">http://localhost:8765/recording/artifact?label=1</a></li>
-      <li><a href="#" class="docs-request" data-id="http://localhost:8765/recording/status">http://localhost:8765/recording/status</a></li>
-    </ul>
-    {% for key, item in docs.items() %}
-      <h3>{{ key }}</h3>
-      <p>{{ item["description"] }}</p>
-      <ul>
-        {% for url in item["request"] %}
-          <li><a href="#" class="docs-request" data-id="{{ url }}">{{ url }}</a></li>
-        {% end %}
-        {% for url in item["web_socket"] %}
-          <li><a href="/stream/?url={{ url }}" target="_blank">{{ url }}</a></li>
-        {% end %}
-      </ul>
-    {% end %}
+    <div class="content" id="app">
+      <div id="response-alert" class="alert alert-success" role="alert" style="display:none">
+        <span id="request-url"></span><br>&gt;&gt;&nbsp;<strong id="request-response"></strong>
+      </div>
+      <div class="row">
+        <div class="col-sm-6">
+          <h3>Recording</h3>
+          <p>Recording</p>
+          <ul>
+            <li><a href="#" v-on:click="request('http://localhost:8765/recording/start')">http://localhost:8765/recording/start</a></li>
+            <li><a href="#" v-on:click="request('http://localhost:8765/recording/stop')">http://localhost:8765/recording/stop</a></li>
+            <li><a href="#" v-on:click="request('http://localhost:8765/recording/capture')">http://localhost:8765/recording/capture</a></li>
+            <li><a href="#" v-on:click="request('http://localhost:8765/recording/artifact?label=1')">http://localhost:8765/recording/artifact?label=1</a></li>
+            <li><a href="#" v-on:click="request('http://localhost:8765/recording/status')">http://localhost:8765/recording/status</a></li>
+          </ul>
+          <template v-for="(doc, name) in docs">
+            <h3>{{ name }}</h3>
+            <p>{{ doc.description }}</p>
+            <ul>
+              <li v-for="url in doc.request"><a href="#" v-on:click="request(url)">{{ url }}</a></li>
+              <li v-for="url in doc.web_socket"><a href="#" v-on:click="websocket(url)">{{ url }}</a></li>
+            </ul>
+          </template>
+        </div>
+        <div class="col-sm-6">
+          <p id="debug-text"></p>
+        </div>
+      </div>
     </div>
     <script src="/assets/_dist/docs.js"></script>
   </body>
