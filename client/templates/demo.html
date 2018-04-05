@@ -1,0 +1,43 @@
+<html>
+  <head>
+    <meta charaset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="/assets/static/iconfont/material-icons.css">
+    <link rel="stylesheet" type="text/css" href="/assets/_dist/docs.css">
+  </head>
+  <body>
+    <div id="app">
+      <div class="container-fluid">
+        <video class="widget" id="realtime"></video>
+        <iframe id="iframe-realtime" srcdoc="
+          <body style='background-color:transparent;'>
+            <p>hello</p>
+          <script src='/assets/static/js/arfled.js'></script>
+          </body>">
+        </iframe>
+        <div class="widget" id="scanpath"></div>
+        <div class="widget" id="heatmap"></div>
+        <div class="widget" id="fixation-graph">
+          <p class="widget-title">Fixation duration (msec.)</p>
+          <canvas id="fixation-graph-canvas"></canvas>
+        </div>
+        <div class="widget" id="saccade-graph">
+          <p class="widget-title">Saccade length (px)</p>
+          <canvas id="saccade-graph-canvas"></canvas>
+        </div>
+        <div class="widget" id="pupil-graph">
+          <p class="widget-title">Pupil diameter (cm)</p>
+          <canvas id="pupil-graph-canvas"></canvas>
+        </div>
+        <div class="widget" id="rader-graph">
+          <div id="rader-graph-container">
+          <p class="widget-title">Saccade directions</p>
+          <canvas id="rader-graph-canvas"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script src="/assets/_dist/demo.js"></script>
+  </body>
+</html>
