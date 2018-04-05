@@ -14,7 +14,7 @@
     },
     "_electron": {
       "darwin": "electron-packager client Arfled --out=dist --platform=darwin --arch=x64 --overwrite --prune=true --icon=client/assets/static/img/icon.icns --extra-resource=pyinstaller-dist/arfled-mac",
-      "win32": "electron-packager client Arfled --out=dist --platform=win32 --arch=x64 --overwrite --prune=true --icon=client/assets/static/img/icon.ico --extra-resource=pyinstaller-dist/arfled-win"
+      "win32": "electron-packager client Arfled --out=dist --platform=win32 --arch=x64 --overwrite --prune=true --icon=client/assets/static/img/icon.ico --extra-resource=pyinstaller-dist/arfled-win.exe"
     },
     "conda": "conda env export | grep -v '^prefix: ' > conda.yaml"
   },
