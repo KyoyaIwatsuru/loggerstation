@@ -1,8 +1,10 @@
 # Arfled: Ability Recognition Framework for Learning and Education
 
+![](https://i.gyazo.com/1c66fb2d77435e2d6c1ee6a15faee83e.png)
+
 ## How to run this software
 
-Download an executable file from [Release Page](https://github.com/shoya140/ARFLED2/releases) or
+Download an executable file from [Release Page](https://github.com/shoya140/Arfled/releases) or
 ```
 $ git clone https://github.com/shoya140/Arfled.git
 $ cd Arfled
