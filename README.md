@@ -34,7 +34,7 @@ As shown in [a sample plugin](https://github.com/shoya140/Arfled/tree/master/plu
     "name": "sample",
     "description": "Sample code for Arfled plugin",
     "apis": ["connect", "disconnect"],
-    "streams": ["raw", "filtered"],
+    "streams": ["raw"],
     "recording_files": [
         ["sample_raw.csv", "#timestamp,value"],
     ]
@@ -50,7 +50,6 @@ Then Arfled creates following API endpoints
 and following web socket endpoints:
 
 * ``ws://localhost:8765/sample/raw/``
-* ``ws://localhost:8765/sample/filtered/``
 
 and following log file:
 
@@ -62,9 +61,8 @@ and following log file:
 import os
 import sys
 
-sys.path.append(os.path.join(os.path.dirname(__file__), "../../app/lib/"))
-from lib import ArfledPlugin
-from lib import ArfledRecorder
+from interface import ArfledPlugin
+from interface import ArfledRecorder
 
 class SamplePlugin(ArfledPlugin):
 
@@ -72,27 +70,31 @@ class SamplePlugin(ArfledPlugin):
         self.cd = os.path.dirname(__file__)
         super().__init__(interface_path=os.path.join(self.cd, "interface.json"))
 
-    def connect(self):
+    def connect(self, arguments):
         check = super().connect()
         if check["response"] != "":
             return check
 
-        # codes for connecting a sensor ....
-        return True
+        # codes for connecting a sensor
+        self.sensor = SampleSensor(callback=self.on_raw_event)
+        self.sensor.start()
 
-    def disconnect(self):
+        # returning a response
+        return {"response": "succeeded"}
+
+    def disconnect(self, arguments):
         check = super().disconnect()
         if check["response"] != "":
             return check
 
-        # codes for connecting a sensor ....
-        return True
+        # codes for disconnecting a sensor
+        self.sensor.stop()
+
+        # returning a response
+        return {"response": "succeeded"}
 
     def on_raw_event(self, data):
-        self.stream("raw", data)
+        super().stream("raw", data)
         if ArfledRecorder().is_recording:
             ArfledRecorder().write_to("sample_raw.csv", data, flush=False)
-
-        # Codes fo filtering data
-        self.stream("filtered", data)
 ```
