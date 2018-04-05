@@ -1,4 +1,4 @@
-# Arfled: Ability Recognition Framework for Learning and Education
+# Arfled: Activity Recognition Framework for Learning and Education
 
 ![](https://i.gyazo.com/1c66fb2d77435e2d6c1ee6a15faee83e.png)
 

@@ -49,9 +49,7 @@ app.on('ready', function () {
       callback(requestedUrl)
     }
   })
-})
 
-app.on('ready', function () {
   if (process.env.NODE_ENV === 'development') {
     require('vue-devtools').install()
   }
@@ -65,9 +63,7 @@ app.on('ready', function () {
     protocol: 'file:',
     slashes: true
   }))
-  const {
-    screen
-  } = require('electron')
+  const {screen} = require('electron')
   const size = screen.getPrimaryDisplay().workAreaSize
   mainWindow.setPosition(size.width - 400, size.height - 600)
 
