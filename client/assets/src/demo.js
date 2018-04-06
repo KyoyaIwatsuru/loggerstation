@@ -54,11 +54,10 @@ function handleError (e) {
   console.log(e)
 }
 
-$(function () {
-  $('#iframe-realtime').css({
-    'left': $('#realtime').css('left'),
-    'top': $('#realtime').css('top'),
-    'width': $('#realtime').css('width'),
-    'height': $('#realtime').css('height')
-  })
+$(window).bind('load resize', function () {
+  const width = $('#realtime').width()
+  const scale = width / screenSize.width
+  $('html', $('#iframe-realtime').contents()).css('zoom', scale)
+  $('html', $('#iframe-realtime').contents()).css('-ms-transform', 'scale(' + scale + ')').css('-ms-transform-origin', '0 0')
+  $('body', $('#iframe-realtime').contents()).css('overflow-x', 'hidden')
 })
