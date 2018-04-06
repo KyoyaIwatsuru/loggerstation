@@ -5,16 +5,6 @@ require('./include/style.scss')
 
 // page specific scripts and styles
 
-/* eslint-disable import/first */
-import Vue from 'vue'
-
-new Vue({
-  el: '#app',
-  data: {},
-  methods: {},
-  created: function () {}
-})
-
 const {screen} = require('electron')
 const screenSize = screen.getPrimaryDisplay().workAreaSize
 
@@ -60,4 +50,135 @@ $(window).bind('load resize', function () {
   $('html', $('#iframe-realtime').contents()).css('zoom', scale)
   $('html', $('#iframe-realtime').contents()).css('-ms-transform', 'scale(' + scale + ')').css('-ms-transform-origin', '0 0')
   $('body', $('#iframe-realtime').contents()).css('overflow-x', 'hidden')
+})
+
+$(function () {
+  const ctxFixation = document.getElementById('fixation-chart').getContext('2d')
+  new Chart(ctxFixation, {
+    type: 'line',
+    data: {
+      datasets: [{
+        label: 'Fixation duration (msec.)',
+        data: []
+      }]
+    },
+    options: {
+      scales: {
+        xAxes: [{
+          type: 'realtime'
+        }]
+      },
+      plugins: {
+        streaming: {
+          onRefresh: function (chart) {
+            chart.data.datasets.forEach(function (dataset) {
+              dataset.data.push({
+                x: Date.now(),
+                y: Math.random()
+              })
+            })
+          },
+          delay: 1000,
+          refresh: 1000,
+          duration: 20000
+        }
+      },
+      responsive: true,
+      maintainAspectRatio: false
+    }
+  })
+
+  const ctxSaccade = document.getElementById('saccade-chart').getContext('2d')
+  new Chart(ctxSaccade, {
+    type: 'line',
+    data: {
+      datasets: [{
+        label: 'Saccade length (px)',
+        data: []
+      }]
+    },
+    options: {
+      scales: {
+        xAxes: [{
+          type: 'realtime'
+        }]
+      },
+      plugins: {
+        streaming: {
+          onRefresh: function (chart) {
+            chart.data.datasets.forEach(function (dataset) {
+              dataset.data.push({
+                x: Date.now(),
+                y: Math.random()
+              })
+            })
+          },
+          delay: 1000,
+          refresh: 1000,
+          duration: 20000
+        }
+      },
+      responsive: true,
+      maintainAspectRatio: false
+    }
+  })
+
+  const ctxPupil = document.getElementById('pupil-chart').getContext('2d')
+  new Chart(ctxPupil, {
+    type: 'line',
+    data: {
+      datasets: [{
+        label: 'Pupil diameter (cm)',
+        data: []
+      }]
+    },
+    options: {
+      scales: {
+        xAxes: [{
+          type: 'realtime'
+        }]
+      },
+      plugins: {
+        streaming: {
+          onRefresh: function (chart) {
+            chart.data.datasets.forEach(function (dataset) {
+              dataset.data.push({
+                x: Date.now(),
+                y: Math.random()
+              })
+            })
+          },
+          delay: 1000,
+          refresh: 1000,
+          duration: 20000
+        }
+      },
+      responsive: true,
+      maintainAspectRatio: false
+    }
+  })
+
+  const ctxRader = document.getElementById('rader-chart').getContext('2d')
+  new Chart(ctxRader, {
+    type: 'polarArea',
+    data: {
+      labels: ['0.0', '22.5', '45.0', '67.5', '90.0', '112.5', '135.0', '157.5', '180.0', '202.5', '225.0', '247.5', '270.0', '292.5', '315.0', '337.5'],
+      datasets: [{
+        backgroundColor: 'rgba(45, 49, 171, 0.5)',
+        borderColor: 'rgba(45, 49, 171, 0.3)',
+        data: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+      }]
+    },
+    options: {
+      startAngle: -0.0625 * Math.PI,
+      animation: {
+        animateRotate: false
+      },
+      legend: {
+        display: false
+      },
+      responsive: true,
+      maintainAspectRatio: true
+    }
+  })
 })
