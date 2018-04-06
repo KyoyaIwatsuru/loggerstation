@@ -55,13 +55,22 @@ $white: #ffffff;
 }
 
 #realtime {
+  position: absolute;
   left: 0;
   top: 0;
   width: 66%;
   height: 66%;
 }
 
+video {
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+}
+
 #scanpath {
+  position: absolute;
   left: 0;
   top: 66%;
   width: 33%;
@@ -69,6 +78,7 @@ $white: #ffffff;
 }
 
 #heatmap {
+  position: absolute;
   left: 33%;
   top: 66%;
   width: 33%;
@@ -104,19 +114,20 @@ $white: #ffffff;
   height: 39%;
 }
 
-#iframe-realtime {
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: 66%;
-  height: 66%;
-  z-index: 100;
-}
-
 .arfled-canvas {
   position: absolute;
   left: 0;
   top: 0;
+  width:100%;
+  height:100%;
   pointer-events: none;
-  z-index: 10;
+}
+
+#heatmap-canvas {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width:100%;
+  height:100%;
+  pointer-events: none;
 }
