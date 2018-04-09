@@ -6,6 +6,7 @@ require('./include/style.scss')
 // page specific scripts and styles
 
 const hm = require('heatmap.js')
+const Chart = require('chart.js')
 const {screen} = require('electron')
 const screenSize = screen.getPrimaryDisplay().size
 
@@ -165,25 +166,21 @@ $(function () {
       }]
     },
     options: {
-      scales: {
-        xAxes: [{
-          type: 'realtime'
-        }]
+      legend: {
+        display: false
       },
-      plugins: {
-        streaming: {
-          onRefresh: function (chart) {
-            chart.data.datasets.forEach(function (dataset) {
-              dataset.data.push({
-                x: Date.now(),
-                y: Math.random()
-              })
-            })
-          },
-          delay: 1000,
-          refresh: 1000,
-          duration: 20000
+      layout: {
+        padding: {
+          top: 2,
+          left: 2,
+          bottom: 2,
+          right: 2
         }
+      },
+      title: {
+        display: true,
+        text: 'Fixation duration (msec.)',
+        fontSize: 16
       },
       responsive: true,
       maintainAspectRatio: false
@@ -200,25 +197,21 @@ $(function () {
       }]
     },
     options: {
-      scales: {
-        xAxes: [{
-          type: 'realtime'
-        }]
+      legend: {
+        display: false
       },
-      plugins: {
-        streaming: {
-          onRefresh: function (chart) {
-            chart.data.datasets.forEach(function (dataset) {
-              dataset.data.push({
-                x: Date.now(),
-                y: Math.random()
-              })
-            })
-          },
-          delay: 1000,
-          refresh: 1000,
-          duration: 20000
+      layout: {
+        padding: {
+          top: 2,
+          left: 2,
+          bottom: 2,
+          right: 2
         }
+      },
+      title: {
+        display: true,
+        text: 'Saccade length (px)',
+        fontSize: 16
       },
       responsive: true,
       maintainAspectRatio: false
@@ -235,25 +228,21 @@ $(function () {
       }]
     },
     options: {
-      scales: {
-        xAxes: [{
-          type: 'realtime'
-        }]
+      legend: {
+        display: false
       },
-      plugins: {
-        streaming: {
-          onRefresh: function (chart) {
-            chart.data.datasets.forEach(function (dataset) {
-              dataset.data.push({
-                x: Date.now(),
-                y: Math.random()
-              })
-            })
-          },
-          delay: 1000,
-          refresh: 1000,
-          duration: 20000
+      layout: {
+        padding: {
+          top: 2,
+          left: 2,
+          bottom: 2,
+          right: 2
         }
+      },
+      title: {
+        display: true,
+        text: 'Pupil diameter (cm)',
+        fontSize: 16
       },
       responsive: true,
       maintainAspectRatio: false
@@ -279,8 +268,21 @@ $(function () {
       legend: {
         display: false
       },
+      layout: {
+        padding: {
+          top: 5,
+          left: 5,
+          bottom: 5,
+          right: 5
+        }
+      },
+      title: {
+        display: true,
+        text: 'Saccade directions',
+        fontSize: 16
+      },
       responsive: true,
-      maintainAspectRatio: true
+      maintainAspectRatio: false
     }
   })
 })
