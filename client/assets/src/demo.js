@@ -51,7 +51,6 @@ function drawPaths (fixations) {
 
   var lastX = 0
   var lastY = 0
-  console.log(fixations)
   for (let fx of fixations) {
     ctx.beginPath()
     ctx.fillStyle = 'rgba(115, 130, 245, 0.5)'
@@ -126,7 +125,7 @@ $(function () {
   var ws2 = new WebSocket('ws://localhost:8765/gaze/fixation')
   ws2.onmessage = function (e) {
     var d = e.data.split(',')
-    if (d[1] === 0 || d[1] === 'nan') {
+    if (d[1] === 0 || d[1] === 'nan' || d[4] === 'nan') {
       return
     }
 
@@ -154,26 +153,97 @@ $(function () {
     }
     drawPaths(fixations)
     heatmap.addData({ x: d[1], y: d[2], value: 1 })
+
+    fixationChart.data.labels.push(d[0])
+    fixationChart.data.datasets[0].data.push(d[3])
+    if (fixationChart.data.labels.length > 40) {
+      fixationChart.data.labels.shift()
+      fixationChart.data.datasets[0].data.shift()
+    }
+    fixationChart.update()
+
+    saccadeChart.data.labels.push(d[0])
+    saccadeChart.data.datasets[0].data.push(d[4])
+    if (saccadeChart.data.labels.length > 40) {
+      saccadeChart.data.labels.shift()
+      saccadeChart.data.datasets[0].data.shift()
+    }
+    saccadeChart.update()
+    console.log(d[4])
+
+    pupilChart.data.labels.push(d[0])
+    pupilChart.data.datasets[0].data.push(d[7])
+    if (pupilChart.data.labels.length > 40) {
+      pupilChart.data.labels.shift()
+      pupilChart.data.datasets[0].data.shift()
+    }
+    pupilChart.update()
+
+    var angle = d[5] * (180 / Math.PI)
+    if (angle < 0) {
+      angle = angle + 360
+    }
+    if (angle > 11.25 && angle <= 33.75) {
+      raderChart.data.datasets[0].data[1] += 1
+    } else if (angle > 33.75 && angle <= 56.25) {
+      raderChart.data.datasets[0].data[2] += 1
+    } else if (angle > 56.25 && angle <= 78.75) {
+      raderChart.data.datasets[0].data[3] += 1
+    } else if (angle > 78.75 && angle <= 101.25) {
+      raderChart.data.datasets[0].data[4] += 1
+    } else if (angle > 101.25 && angle <= 123.75) {
+      raderChart.data.datasets[0].data[5] += 1
+    } else if (angle > 123.75 && angle <= 146.25) {
+      raderChart.data.datasets[0].data[6] += 1
+    } else if (angle > 146.25 && angle <= 168.75) {
+      raderChart.data.datasets[0].data[7] += 1
+    } else if (angle > 168.75 && angle <= 191.25) {
+      raderChart.data.datasets[0].data[8] += 1
+    } else if (angle > 191.25 && angle <= 213.75) {
+      raderChart.data.datasets[0].data[9] += 1
+    } else if (angle > 213.75 && angle <= 236.25) {
+      raderChart.data.datasets[0].data[10] += 1
+    } else if (angle > 236.25 && angle <= 258.75) {
+      raderChart.data.datasets[0].data[11] += 1
+    } else if (angle > 258.75 && angle <= 281.25) {
+      raderChart.data.datasets[0].data[12] += 1
+    } else if (angle > 281.25 && angle <= 303.75) {
+      raderChart.data.datasets[0].data[13] += 1
+    } else if (angle > 303.75 && angle <= 326.25) {
+      raderChart.data.datasets[0].data[14] += 1
+    } else if (angle > 326.25 && angle <= 348.75) {
+      raderChart.data.datasets[0].data[15] += 1
+    } else {
+      raderChart.data.datasets[0].data[0] += 1
+    }
+    raderChart.update()
   }
 
-  const ctxFixation = document.getElementById('fixation-chart').getContext('2d')
-  new Chart(ctxFixation, {
+  const fixationCtx = document.getElementById('fixation-chart').getContext('2d')
+  var fixationChart = new Chart(fixationCtx, {
     type: 'line',
     data: {
       datasets: [{
         label: 'Fixation duration (msec.)',
-        data: []
+        data: [],
+        backgroundColor: 'rgba(45, 49, 171, 0.5)',
+        borderColor: 'rgba(45, 49, 171, 0.3)'
       }]
     },
     options: {
       legend: {
         display: false
       },
+      scales: {
+        xAxes: [{
+          display: false
+        }]
+      },
       layout: {
         padding: {
           top: 2,
           left: 2,
-          bottom: 2,
+          bottom: 10,
           right: 2
         }
       },
@@ -182,29 +252,37 @@ $(function () {
         text: 'Fixation duration (msec.)',
         fontSize: 16
       },
+      animation: false,
       responsive: true,
       maintainAspectRatio: false
     }
   })
 
-  const ctxSaccade = document.getElementById('saccade-chart').getContext('2d')
-  new Chart(ctxSaccade, {
+  const saccadeCtx = document.getElementById('saccade-chart').getContext('2d')
+  var saccadeChart = new Chart(saccadeCtx, {
     type: 'line',
     data: {
       datasets: [{
         label: 'Saccade length (px)',
-        data: []
+        data: [],
+        backgroundColor: 'rgba(45, 49, 171, 0.5)',
+        borderColor: 'rgba(45, 49, 171, 0.3)'
       }]
     },
     options: {
       legend: {
         display: false
       },
+      scales: {
+        xAxes: [{
+          display: false
+        }]
+      },
       layout: {
         padding: {
           top: 2,
           left: 2,
-          bottom: 2,
+          bottom: 10,
           right: 2
         }
       },
@@ -218,24 +296,31 @@ $(function () {
     }
   })
 
-  const ctxPupil = document.getElementById('pupil-chart').getContext('2d')
-  new Chart(ctxPupil, {
+  const pupilCtx = document.getElementById('pupil-chart').getContext('2d')
+  var pupilChart = new Chart(pupilCtx, {
     type: 'line',
     data: {
       datasets: [{
         label: 'Pupil diameter (cm)',
-        data: []
+        data: [],
+        backgroundColor: 'rgba(45, 49, 171, 0.5)',
+        borderColor: 'rgba(45, 49, 171, 0.3)'
       }]
     },
     options: {
       legend: {
         display: false
       },
+      scales: {
+        xAxes: [{
+          display: false
+        }]
+      },
       layout: {
         padding: {
           top: 2,
           left: 2,
-          bottom: 2,
+          bottom: 10,
           right: 2
         }
       },
@@ -249,8 +334,8 @@ $(function () {
     }
   })
 
-  const ctxRader = document.getElementById('rader-chart').getContext('2d')
-  new Chart(ctxRader, {
+  const raderCtx = document.getElementById('rader-chart').getContext('2d')
+  var raderChart = new Chart(raderCtx, {
     type: 'polarArea',
     data: {
       labels: ['0.0', '22.5', '45.0', '67.5', '90.0', '112.5', '135.0', '157.5', '180.0', '202.5', '225.0', '247.5', '270.0', '292.5', '315.0', '337.5'],
@@ -272,7 +357,7 @@ $(function () {
         padding: {
           top: 5,
           left: 5,
-          bottom: 5,
+          bottom: 10,
           right: 5
         }
       },
