@@ -81,7 +81,7 @@ $(window).bind('load resize', function () {
 })
 
 $(function () {
-  $('.arfled-canvas').each(function () {
+  $('.loggerstation-canvas').each(function () {
     this.width = screenSize.width
     this.height = screenSize.height
   })

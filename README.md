@@ -1,13 +1,15 @@
-# Arfled: Activity Recognition Framework for Learning and Education
+# LoggerStation
+
+Open Sensing Platform for Human-Activity Recognition
 
 ![](https://i.gyazo.com/1c66fb2d77435e2d6c1ee6a15faee83e.png)
 
 ## How to run this software
 
-Download an executable file from [Release Page](https://github.com/shoya140/Arfled/releases) or
+Download an executable file from [Release Page](https://github.com/shoya140/loggerstation/releases) or
 ```
-$ git clone https://github.com/shoya140/Arfled.git
-$ cd Arfled
+$ git clone https://github.com/shoya140/loggerstation.git
+$ cd loggerstation
 
 $ conda env create --file conda.yaml  # py35 will be created
 $ source activate py35
@@ -27,14 +29,14 @@ Copy the plugin into a ``plugins`` directory.
 
 ## How to develop a plugin
 
-As shown in [a sample plugin](https://github.com/shoya140/Arfled/tree/master/plugins/sample), minimum requirements are ``interface.json`` and ``main.py``.
+As shown in [a sample plugin](https://github.com/shoya140/loggerstation/tree/master/plugins/sample), minimum requirements are ``interface.json`` and ``main.py``.
 
 **interface.json**
 
 ```
 {
     "name": "sample",
-    "description": "Sample code for Arfled plugin",
+    "description": "Sample code for LoggerStation's plugin",
     "apis": ["connect", "disconnect"],
     "streams": ["raw"],
     "recording_files": [
@@ -44,7 +46,7 @@ As shown in [a sample plugin](https://github.com/shoya140/Arfled/tree/master/plu
 
 ```
 
-Then Arfled creates following API endpoints
+Then LoggerStation creates following API endpoints
 
 * ``http://localhost:8765/sample/connect/``
 * ``http://localhost:8765/sample/disconnect/``
@@ -55,7 +57,7 @@ and following web socket endpoints:
 
 and following log file:
 
-* ``~/arfled/%Y-%m-%d_%H-%M-%S.%f/sample_raw.csv``
+* ``~/loggerstation/%Y-%m-%d_%H-%M-%S.%f/sample_raw.csv``
 
 **sample.py**
 
@@ -63,10 +65,10 @@ and following log file:
 import os
 import sys
 
-from interface import ArfledPlugin
-from interface import ArfledRecorder
+from interface import LSPlugin
+from interface import LSRecorder
 
-class SamplePlugin(ArfledPlugin):
+class SamplePlugin(LSPlugin):
 
     def __init__(self):
         self.cd = os.path.dirname(__file__)
@@ -97,6 +99,6 @@ class SamplePlugin(ArfledPlugin):
 
     def on_raw_event(self, data):
         super().stream("raw", data)
-        if ArfledRecorder().is_recording:
-            ArfledRecorder().write_to("sample_raw.csv", data, flush=False)
+        if LSRecorder().is_recording:
+            LSRecorder().write_to("sample_raw.csv", data, flush=False)
 ```

@@ -2,14 +2,14 @@
 
 import os
 import sys
-from interface import ArfledPlugin
-from interface import ArfledRecorder
+from interface import LSPlugin
+from interface import LSRecorder
 
 sys.path.append(os.path.dirname(__file__))
 from sensor import SampleSensor  # noqa
 
 
-class SamplePlugin(ArfledPlugin):
+class SamplePlugin(LSPlugin):
 
     def __init__(self):
         self.cd = os.path.dirname(__file__)
@@ -34,5 +34,5 @@ class SamplePlugin(ArfledPlugin):
 
     def on_raw_event(self, data):
         super().stream("raw", data)
-        if ArfledRecorder().is_recording:
-            ArfledRecorder().write_to("sample_raw.csv", data, flush=False)
+        if LSRecorder().is_recording:
+            LSRecorder().write_to("sample_raw.csv", data, flush=False)

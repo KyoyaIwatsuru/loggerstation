@@ -17,20 +17,20 @@ if (process.env.NODE_ENV === 'development') {
   args = ['-u', path.join(__dirname, '..', 'server', 'main.py'), '--debug=True']
 } else {
   if (process.platform === 'darwin') {
-    cmd = process.resourcesPath + '/arfled-mac'
+    cmd = process.resourcesPath + '/loggerstation-mac'
   } else {
-    cmd = process.resourcesPath + '/arfled-win.exe'
+    cmd = process.resourcesPath + '/loggerstation-win.exe'
   }
 }
-var arfledProcess = spawn(cmd, args, {
+var loggerstationProcess = spawn(cmd, args, {
   detached: false
 })
-arfledProcess.stdout.setEncoding('utf-8')
-arfledProcess.stdout.on('data', function (data) {
+loggerstationProcess.stdout.setEncoding('utf-8')
+loggerstationProcess.stdout.on('data', function (data) {
   console.log('\x1b[36m%s\x1b[0m', data.replace(/\n|\r/g, ''))
 })
-arfledProcess.stderr.setEncoding('utf-8')
-arfledProcess.stderr.on('data', function (data) {
+loggerstationProcess.stderr.setEncoding('utf-8')
+loggerstationProcess.stderr.on('data', function (data) {
   console.error('\x1b[36m%s\x1b[0m', data.replace(/\n|\r/g, ''))
 })
 

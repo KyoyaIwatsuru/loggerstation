@@ -12,8 +12,8 @@ import tornado.ioloop
 from tornado.options import define, options
 from importlib.machinery import SourceFileLoader
 
-from interface import ArfledPlugin
-from interface import ArfledRecorder
+from interface import LSPlugin
+from interface import LSRecorder
 
 define("port", default=8765, help="run on the given port", type=int)
 define("debug", default=False, help="autoreload for debug", type=bool)
@@ -29,7 +29,7 @@ class IndexRequestHandler(tornado.web.RequestHandler):
 
     def get(self):
         ds = {d: {"is_connected": p.is_connected, "is_supported": p.is_supported} for d, p in devices.items()}
-        self.write(json.dumps({"docs": docs, "devices": ds, "is_recording": ArfledRecorder().is_recording}))
+        self.write(json.dumps({"docs": docs, "devices": ds, "is_recording": LSRecorder().is_recording}))
 
 
 class RecordingRequestHandler(tornado.web.RequestHandler):
@@ -40,16 +40,16 @@ class RecordingRequestHandler(tornado.web.RequestHandler):
 
     def get(self, query="status"):
         if query == "start":
-            return self.write(json.dumps(ArfledRecorder().start_reocrding()))
+            return self.write(json.dumps(LSRecorder().start_reocrding()))
         elif query == "stop":
-            return self.write(json.dumps(ArfledRecorder().stop_recording()))
+            return self.write(json.dumps(LSRecorder().stop_recording()))
         elif query == "capture":
-            return self.write(json.dumps(ArfledRecorder().capture()))
+            return self.write(json.dumps(LSRecorder().capture()))
         elif query == "artifact":
-            return self.write(json.dumps(ArfledRecorder().artifact(arguments=self.request.arguments)))
+            return self.write(json.dumps(LSRecorder().artifact(arguments=self.request.arguments)))
         else:
             self.write(json.dumps({"response": "succeeded",
-                                   "is_recording": ArfledRecorder().is_recording}))
+                                   "is_recording": LSRecorder().is_recording}))
 
 
 class Application(tornado.web.Application):
@@ -98,11 +98,11 @@ def main():
         (r"/recording/(\w+)/?", RecordingRequestHandler)
     ]
 
-    module_loaded = ["ArfledPlugin"]  # TODO
+    module_loaded = ["LSPlugin"]  # TODO
     for g in glob.glob(plugin_path()):
         module = SourceFileLoader("main", g).load_module()
         for s in inspect.getmembers(module, inspect.isclass):
-            if issubclass(s[1], ArfledPlugin) and s[0] not in module_loaded:
+            if issubclass(s[1], LSPlugin) and s[0] not in module_loaded:
                 p = s[1]()
                 docs[p.name] = {"description": p.description, "request": [], "web_socket": []}
                 for k, v in p.request_handlers.items():

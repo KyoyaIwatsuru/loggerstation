@@ -21,7 +21,7 @@ class Singleton(type):
         return cls._instances[cls]
 
 
-class ArfledRecorder(metaclass=Singleton):
+class LSRecorder(metaclass=Singleton):
 
     recording_dir = ""
     is_recording = False
@@ -30,7 +30,7 @@ class ArfledRecorder(metaclass=Singleton):
 
     def start_reocrding(self):
         dt_string = dt.strftime(dt.now(), "%Y-%m-%d_%H-%M-%S.%f")
-        self.recording_dir = os.path.join(os.path.expanduser('~')+"/arfled/", dt_string)
+        self.recording_dir = os.path.join(os.path.expanduser('~')+"/loggerstation/", dt_string)
         os.makedirs(self.recording_dir)
         for rf in self.recording_files:
             with open(os.path.join(self.recording_dir, rf[0]), "w") as f:
@@ -87,7 +87,7 @@ class ArfledRecorder(metaclass=Singleton):
                 self.recording_queues[name] = []
 
 
-class ArfledPlugin(metaclass=Singleton):
+class LSPlugin(metaclass=Singleton):
 
     listeners = {}
 
@@ -117,7 +117,7 @@ class ArfledPlugin(metaclass=Singleton):
             return {"response": "succeeded",
                     "message": "The device is already connected."}
 
-        ArfledRecorder().recording_files.extend(self.recording_files)
+        LSRecorder().recording_files.extend(self.recording_files)
         self.is_connected = True
         return {"response": ""}
 
@@ -130,7 +130,7 @@ class ArfledPlugin(metaclass=Singleton):
                     "message": "The device is already disconnected."}
 
         for rf in self.recording_files:
-            ArfledRecorder().recording_files.remove(rf)
+            LSRecorder().recording_files.remove(rf)
         self.is_connected = False
         return {"response": ""}
 
