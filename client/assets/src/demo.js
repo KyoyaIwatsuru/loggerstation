@@ -78,7 +78,6 @@ $(window).bind('load resize', function () {
 
   const scale = $('#heatmap-video').width() / screenSize.width
   $('#heatmap-canvas').css('zoom', scale)
-  $('#heatmap-canvas').css('-ms-transform', 'scale(' + scale + ')').css('-ms-transform-origin', '0 0')
 })
 
 $(function () {
@@ -87,6 +86,8 @@ $(function () {
     this.height = screenSize.height
   })
 
+  $('#heatmap-canvas').width(screenSize.width)
+  $('#heatmap-canvas').height(screenSize.height)
   var heatmap = hm.create({
     container: document.getElementById('heatmap-canvas'),
     maxOpacity: 0.6,
@@ -95,8 +96,6 @@ $(function () {
     backgroundColor: 'rgba(0, 0, 0, 0)'
   })
   $('#heatmap-canvas').css({'position': 'absolute'})
-  $('#heatmap-canvas').width(screenSize.width)
-  $('#heatmap-canvas').height(screenSize.height)
 
   var ws1 = new WebSocket('ws://localhost:8765/gaze/raw')
   ws1.onmessage = function (e) {
@@ -169,7 +168,6 @@ $(function () {
       saccadeChart.data.datasets[0].data.shift()
     }
     saccadeChart.update()
-    console.log(d[4])
 
     pupilChart.data.labels.push(d[0])
     pupilChart.data.datasets[0].data.push(d[7])
