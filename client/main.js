@@ -5,10 +5,11 @@ const url = require('url')
 const {
   app,
   BrowserWindow,
-  protocol
+  protocol,
+  Menu
 } = require('electron')
 
-var spawn = require('child_process').spawn
+const spawn = require('child_process').spawn
 var cmd = ''
 var args = []
 if (process.env.NODE_ENV === 'development') {
@@ -33,12 +34,6 @@ arfledProcess.stderr.on('data', function (data) {
   console.error('\x1b[36m%s\x1b[0m', data.replace(/\n|\r/g, ''))
 })
 
-app.on('window-all-closed', function () {
-  if (process.platform !== 'darwin') {
-    app.quit()
-  }
-})
-
 app.on('ready', function () {
   protocol.interceptFileProtocol('file', (req, callback) => {
     const requestedUrl = req.url.substr(7)
@@ -54,6 +49,57 @@ app.on('ready', function () {
     require('vue-devtools').install()
   }
 
+  createMenu()
+  createWindow()
+})
+
+app.on('window-all-closed', function () {
+  if (process.platform !== 'darwin') {
+    app.quit()
+  }
+})
+
+function createMenu () {
+  const template = [
+    {
+      label: 'View',
+      submenu: [
+        {role: 'reload'},
+        {role: 'forcereload'},
+        {role: 'toggledevtools'}
+      ]
+    },
+    {
+      role: 'help',
+      submenu: [
+        {
+          label: 'Learn More',
+          click () { require('electron').shell.openExternal('https://electronjs.org') }
+        }
+      ]
+    }
+  ]
+
+  if (process.platform === 'darwin') {
+    template.unshift({
+      label: app.getName(),
+      submenu: [
+        {role: 'about'},
+        {type: 'separator'},
+        {role: 'hide'},
+        {role: 'hideothers'},
+        {role: 'unhide'},
+        {type: 'separator'},
+        {role: 'quit'}
+      ]
+    })
+  }
+
+  const menu = Menu.buildFromTemplate(template)
+  Menu.setApplicationMenu(menu)
+}
+
+function createWindow () {
   var mainWindow = new BrowserWindow({
     width: 400,
     height: 600
@@ -70,4 +116,4 @@ app.on('ready', function () {
   mainWindow.on('closed', function () {
     mainWindow = null
   })
-})
+}

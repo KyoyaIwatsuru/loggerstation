@@ -1,0 +1,45 @@
+<html>
+  <head>
+    <meta charaset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="/assets/static/iconfont/material-icons.css">
+    <link rel="stylesheet" type="text/css" href="/assets/_dist/docs.css">
+  </head>
+  <body>
+    <div>
+      <div class="container-fluid">
+        <div id="realtime">
+          <video id="realtime-video"></video>
+          <canvas id="realtime-canvas-gaze" class="arfled-canvas" style="z-index: 101;"></canvas>
+          <canvas id="realtime-canvas-scanpath" class="arfled-canvas" style="z-index: 102;"></canvas>
+        </div>
+        <div id="scanpath">
+          <video id="scanpath-video"></video>
+          <canvas id="scanpath-canvas-gaze" class="arfled-canvas" style="z-index: 101;"></canvas>
+          <canvas id="scanpath-canvas-scanpath" class="arfled-canvas" style="z-index: 102;"></canvas>
+        </div>
+        <div id="heatmap">
+          <video id="heatmap-video"></video>
+          <div id="heatmap-canvas" style="z-index: 100;"></div>
+        </div>
+        <div class="widget" id="fixation-graph">
+          <canvas class="widget-graph" id="fixation-chart"></canvas>
+        </div>
+        <div class="widget" id="saccade-graph">
+          <canvas class="widget-graph" id="saccade-chart"></canvas>
+        </div>
+        <div class="widget" id="pupil-graph">
+          <canvas class="widget-graph" id="pupil-chart"></canvas>
+        </div>
+        <div class="widget" id="rader-graph">
+          <canvas class="widget-graph" id="rader-chart"></canvas>
+        </div>
+      </div>
+    </div>
+    <!-- <script src="/assets/static/js/moment.js"></script>
+    <script src="/assets/static/js/Chart.min.js"></script>
+    <script src="/assets/static/js/chartjs-plugin-streaming.min.js"></script> -->
+    <script src="/assets/_dist/demo.js"></script>
+  </body>
+</html>
