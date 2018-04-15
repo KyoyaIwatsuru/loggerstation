@@ -299,7 +299,7 @@ $(function () {
     type: 'line',
     data: {
       datasets: [{
-        label: 'Pupil diameter (cm)',
+        label: 'Pupil diameter (mm)',
         data: [],
         backgroundColor: 'rgba(45, 49, 171, 0.5)',
         borderColor: 'rgba(45, 49, 171, 0.3)'
@@ -324,7 +324,7 @@ $(function () {
       },
       title: {
         display: true,
-        text: 'Pupil diameter (cm)',
+        text: 'Pupil diameter (mm)',
         fontSize: 16
       },
       responsive: true,
