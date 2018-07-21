@@ -28,9 +28,13 @@ class LSRecorder(metaclass=Singleton):
     recording_files = []
     recording_queues = {}
 
-    def start_reocrding(self):
+    def start_reocrding(self, arguments):
         dt_string = dt.strftime(dt.now(), "%Y-%m-%d_%H-%M-%S.%f")
-        self.recording_dir = os.path.join(os.path.expanduser('~')+"/loggerstation/", dt_string)
+        if "directory" in arguments.keys():
+            directory = arguments["directory"][0].decode('utf-8')
+            self.recording_dir = os.path.join(os.path.expanduser('~'), "loggerstation", directory, dt_string)
+        else:
+            self.recording_dir = os.path.join(os.path.expanduser('~'), "loggerstation", dt_string)
         os.makedirs(self.recording_dir)
         for rf in self.recording_files:
             with open(os.path.join(self.recording_dir, rf[0]), "w") as f:

@@ -40,7 +40,7 @@ class RecordingRequestHandler(tornado.web.RequestHandler):
 
     def get(self, query="status"):
         if query == "start":
-            return self.write(json.dumps(LSRecorder().start_reocrding()))
+            return self.write(json.dumps(LSRecorder().start_reocrding(arguments=self.request.arguments)))
         elif query == "stop":
             return self.write(json.dumps(LSRecorder().stop_recording()))
         elif query == "capture":
