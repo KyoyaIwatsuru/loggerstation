@@ -1,8 +1,8 @@
 {
   "name": "LoggerStation",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "description": "Open Sensing Platform for Human-Activity Recognition",
-  "main": "main.js",
+  "main": "./client/main.js",
   "author": "Shoya Ishimaru",
   "scripts": {
     "start": "concurrently \"webpack -w --config client/webpack.config.js\" \"cross-env NODE_ENV=development electron client/main.js\"",
@@ -12,13 +12,52 @@
       "darwin": "pyinstaller loggerstation-mac.spec --distpath=pyinstaller-dist --workpath=pyinstaller-build --clean --noconsole",
       "win32": "pyinstaller loggerstation-win.spec --distpath=pyinstaller-dist --workpath=pyinstaller-build --clean --noconsole"
     },
-    "build:electron": "webpack --progress --optimize-minimize --config client/webpack.config.js && cross-os _electron",
-    "_electron": {
-      "darwin": "electron-packager client LoggerStation --asar --out=dist --platform=darwin --arch=x64 --overwrite --prune=true --icon=client/assets/static/img/icon.icns --extra-resource=pyinstaller-dist/loggerstation-mac",
-      "win32": "electron-packager client LoggerStation --asar --out=dist --platform=win32 --arch=x64 --overwrite --prune=true --icon=client/assets/static/img/icon.ico --extra-resource=pyinstaller-dist/loggerstation-win.exe"
-    },
+    "build:electron": "webpack --progress --optimize-minimize --config client/webpack.config.js && electron-builder",
     "conda": "conda env export | grep -v '^prefix: ' > conda.yaml",
     "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "build": {
+    "productName": "LoggerStation",
+    "appId": "io.shoya.loggerstation",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "client/**/*"
+    ],
+    "dmg": {
+      "contents": [
+        {
+          "x": 410,
+          "y": 150,
+          "type": "link",
+          "path": "/Applications"
+        },
+        {
+          "x": 130,
+          "y": 150,
+          "type": "file"
+        }
+      ]
+    },
+    "mac": {
+      "icon": "client/assets/static/img/icon.icns",
+      "extraResources": [
+        {
+          "from": "pyinstaller-dist/loggerstation-mac",
+          "to": "loggerstation-mac"
+        }
+      ]
+    },
+    "win": {
+      "icon": "client/assets/static/img/icon.ico",
+      "extraResources": [
+        {
+          "from": "pyinstaller-dist/loggerstation-win.exe",
+          "to": "loggerstation-win.exe"
+        }
+      ]
+    }
   },
   "devDependencies": {
     "babel-core": "^6.25.0",
@@ -30,7 +69,7 @@
     "cross-os": "^1.2.2",
     "css-loader": "^0.28.4",
     "electron": "^1.8.4",
-    "electron-packager": "^12.0.0",
+    "electron-builder": "^20.38.5",
     "eslint": "^4.19.1",
     "eslint-config-standard": "^11.0.0",
     "eslint-friendly-formatter": "^4.0.0",

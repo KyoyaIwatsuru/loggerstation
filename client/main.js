@@ -17,9 +17,9 @@ if (process.env.NODE_ENV === 'development') {
   args = ['-u', path.join(__dirname, '..', 'server', 'main.py'), '--debug=True']
 } else {
   if (process.platform === 'darwin') {
-    cmd = process.resourcesPath + '/loggerstation-mac'
+    cmd = path.join(process.resourcesPath, '/loggerstation-mac')
   } else {
-    cmd = process.resourcesPath + '/loggerstation-win.exe'
+    cmd = path.join(process.resourcesPath, '/loggerstation-win.exe')
   }
 }
 var loggerstationProcess = spawn(cmd, args, {
