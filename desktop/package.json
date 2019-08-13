@@ -1,0 +1,62 @@
+{
+  "name": "loggerstation",
+  "productName": "LoggerStation",
+  "version": "2.0.0",
+  "main": "main/index.js",
+  "scripts": {
+    "dev": "electron .",
+    "build": "next build renderer && next export renderer && electron-builder",
+    "fmt": "prettier --write 'renderer/pages/**/*.js' 'main/**/*.js'",
+    "postinstall": "electron-builder install-app-deps"
+  },
+  "build": {
+    "productName": "LoggerStation",
+    "appId": "io.shoya.loggerstation",
+    "asar": true,
+    "files": [
+      "main",
+      "renderer/out"
+    ],
+    "mac": {
+      "icon": "main/assets/icon.icns",
+      "extraResources": [
+        {
+          "from": "../engine/dist/LoggerStation-Engine",
+          "to": "LoggerStation-Engine"
+        }
+      ]
+    },
+    "win": {
+      "icon": "main/assets/icon.ico",
+      "extraResources": [
+        {
+          "from": "../engine/dist/LoggerStation-Engine.exe",
+          "to": "LoggerStation-Engine.exe"
+        }
+      ]
+    }
+  },
+  "prettier": {
+    "semi": false,
+    "singleQuote": true,
+    "tabWidth": 2
+  },
+  "devDependencies": {
+    "electron": "^11.2.3",
+    "electron-builder": "^22.9.1",
+    "next": "latest",
+    "prettier": "2.2.1",
+    "react": "^17.0.1",
+    "react-dom": "^17.0.1"
+  },
+  "dependencies": {
+    "@material-ui/core": "^4.11.3",
+    "@material-ui/icons": "^4.11.2",
+    "@material-ui/lab": "^4.0.0-alpha.57",
+    "axios": "^0.21.1",
+    "electron-is-dev": "^1.1.0",
+    "electron-next": "^3.1.5",
+    "sass": "^1.32.6"
+  },
+  "license": "MIT"
+}

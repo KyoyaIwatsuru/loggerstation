@@ -6,16 +6,15 @@ Open Sensing Platform for Human-Activity Recognition
 
 ## How to run this software
 
-Download an executable file from [Release Page](https://github.com/shoya140/loggerstation/releases) or
+Develop
 ```
-$ git clone https://github.com/shoya140/loggerstation.git
-$ cd loggerstation
+$ ./serve
+```
 
-$ conda env create --file conda.yaml  # py35 will be created
-$ source activate py35
-
-$ npm install
-$ npm run
+Deploy
+```
+$ ./build
+=> dist/
 ```
 
 ## How to install community plugins
@@ -102,3 +101,8 @@ class SamplePlugin(LSPlugin):
         if LSRecorder().is_recording:
             LSRecorder().write_to("sample_raw.csv", data, flush=False)
 ```
+
+## Static file hosting
+
+* [__static](https://nklayman.github.io/vue-cli-plugin-electron-builder/guide/guide.html#handling-static-assets)
+* @/assets (@ is an alias to /src)

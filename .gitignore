@@ -1,17 +1,10 @@
 *.pyc
 __pycache__
 
-node_modules/*
-package-lock.json
-npm-debug.log
-
-pyinstaller-build/*
-pyinstaller-dist/*
 dist/*
+
 plugins/*
-client/assets/_dist/*
+plugins_ignored/*
+!plugins/sample
 
-LogFiles
-
-!sample
 !.gitkeep
