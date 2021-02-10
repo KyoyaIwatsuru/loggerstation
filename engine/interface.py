@@ -47,7 +47,7 @@ class LSRecorder(metaclass=Singleton):
         with open(os.path.join(self.recording_dir, "artifact.csv"), "w") as f:
             f.write("#timestamp,label\n")
         self.capture()
-        return {"response": "succeeded"}
+        return {"response": "succeeded", "recording_dir": self.recording_dir}
 
     def stop_recording(self):
         self.is_recording = False

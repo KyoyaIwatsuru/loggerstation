@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LoggerStation</title>
+    <style>
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        height: 100%;
+        background-color: #000000;
+      }
+      .root {
+        position: relative;
+        text-align: center;
+        margin: 0;
+        padding: 0;
+        height: 100%;
+        width: 100%;
+        line-height: 0;
+      }
+      .form {
+        position: fixed;
+        bottom: 12px;
+        left: 24px;
+        right: 24px;
+        z-index: 10;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="root">
+      <video id="webcam-video" width="480" height="360"></video>
+      <form class="form">
+        <select id="form-select" onchange="handleSelect(this)">
+          <option value="x">item x</option>
+        </select>
+      </form>
+    </div>
+    <script>
+      const { ipcRenderer } = require('electron')
+
+      let activeDeviceId = null
+      let mediaRecorder = null
+      let videoChunks = []
+
+      window.onload = async () => {
+        const devices = (
+          await navigator.mediaDevices.enumerateDevices()
+        ).filter(({ kind }) => {
+          return kind === 'videoinput'
+        })
+        document.querySelector('#form-select').innerHTML = devices
+          .map(({ deviceId, label }) => {
+            return `<option value="${deviceId}">${label}</option>`
+          })
+          .join('')
+        if (devices.length > 0) {
+          updateVideo(devices[0].deviceId)
+        }
+
+        ipcRenderer.on('startRecording', async (e, message) => {
+          document.querySelector('#form-select').disabled = true
+          const stream = await navigator.mediaDevices.getUserMedia({
+            video: {
+              deviceId: activeDeviceId,
+            },
+          })
+          mediaRecorder = new MediaRecorder(stream, {
+            mimeType: 'video/webm',
+          })
+          mediaRecorder.addEventListener('dataavailable', (e) => {
+            videoChunks.push(e.data)
+          })
+          mediaRecorder.addEventListener('stop', (e) => {
+            const fs = require('fs')
+            const path = require('path')
+            const fileReader = new FileReader()
+            const filePath = path.join(path.resolve(message, 'camera.webm'))
+            fileReader.onload = () => {
+              fs.writeFileSync(
+                filePath,
+                Buffer.from(new Uint8Array(fileReader.result))
+              )
+            }
+            fileReader.readAsArrayBuffer(new Blob(videoChunks))
+          })
+          videoChunks = []
+          mediaRecorder.start()
+        })
+
+        ipcRenderer.on('stopRecording', (e, message) => {
+          document.querySelector('#form-select').disabled = false
+          if (mediaRecorder) {
+            mediaRecorder.stop()
+          }
+        })
+      }
+
+      const handleSelect = (select) => {
+        activeDeviceId = select.value
+        updateVideo(activeDeviceId)
+      }
+
+      const updateVideo = async (deviceId) => {
+        const video = document.querySelector('#webcam-video')
+        const stream = await navigator.mediaDevices.getUserMedia({
+          video: {
+            deviceId: deviceId,
+          },
+        })
+        video.srcObject = stream
+        video.play()
+      }
+    </script>
+  </body>
+</html>

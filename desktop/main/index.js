@@ -48,17 +48,39 @@ const createTray = () => {
           },
         })
       }
+      sensorMenu.submenu.push({
+        type: 'checkbox',
+        label: 'camera',
+        checked: windows['camera'],
+        enabled: windows['camera'],
+        click: () => {
+          if (windows['camera']) {
+            windows['camera'].close()
+          } else {
+            createWindow('camera')
+          }
+        },
+      })
       const recordingMenu = res.data.is_recording
         ? {
             label: 'Stop recording',
-            click: () => {
-              axios.get(lsURL + '/recording/stop/')
+            click: async () => {
+              await axios.get(lsURL + '/recording/stop/')
+              if (windows['camera']) {
+                windows['camera'].webContents.send('stopRecording')
+              }
             },
           }
         : {
             label: 'Start recording',
-            click: () => {
-              axios.get(lsURL + '/recording/start/')
+            click: async () => {
+              const res = await axios.get(lsURL + '/recording/start/')
+              if (windows['camera']) {
+                windows['camera'].webContents.send(
+                  'startRecording',
+                  res.data.recording_dir
+                )
+              }
             },
           }
 
@@ -117,32 +139,59 @@ const createWindow = (pageName) => {
     return
   }
 
-  windows[pageName] = new BrowserWindow({
-    width: 800,
-    height: 600,
-    minWidth: 800,
-    minHeight: 600,
-    useContentSize: true,
-    skipTaskbar: true,
-    webPreferences: {
-      nodeIntegration: true,
-      scrollBounce: true,
+  if (pageName === 'camera') {
+    const windowWidth = 480
+    const windowHeight = 360
+    windows[pageName] = new BrowserWindow({
+      frame: false,
+      width: windowWidth,
+      height: windowHeight,
+      minWidth: windowWidth,
+      minHeight: windowHeight,
+      maxWidth: windowWidth,
+      maxHeight: windowHeight,
+      useContentSize: true,
+      skipTaskbar: true,
       webPreferences: {
-        nodeIntegration: false,
-        preload: path.join(__dirname, 'preload.js'),
+        nodeIntegration: true,
       },
-    },
-  })
-
-  const rendererURL = isDev
-    ? `http://localhost:8000/${pageName}`
-    : url.format({
-        pathname: path.join(__dirname, `../renderer/out/${pageName}.html`),
+    })
+    const { screen } = require('electron')
+    const size = screen.getPrimaryDisplay().workAreaSize
+    windows[pageName].setPosition(
+      size.width - windowWidth,
+      size.height - windowHeight
+    )
+    windows[pageName].loadURL(
+      url.format({
+        pathname: path.join(__dirname, `camera.html`),
         protocol: 'file:',
         slashes: true,
       })
-
-  windows[pageName].loadURL(rendererURL)
+    )
+  } else {
+    windows[pageName] = new BrowserWindow({
+      width: 800,
+      height: 600,
+      minWidth: 800,
+      minHeight: 600,
+      useContentSize: true,
+      skipTaskbar: true,
+      webPreferences: {
+        scrollBounce: true,
+        nodeIntegration: false,
+        preload: path.join(__dirname, 'preload.js'),
+      },
+    })
+    const rendererURL = isDev
+      ? `http://localhost:8000/${pageName}`
+      : url.format({
+          pathname: path.join(__dirname, `../renderer/out/${pageName}.html`),
+          protocol: 'file:',
+          slashes: true,
+        })
+    windows[pageName].loadURL(rendererURL)
+  }
 
   windows[pageName].on('closed', () => {
     windows[pageName] = null
@@ -160,6 +209,9 @@ const createWindow = (pageName) => {
 }
 
 const createMenu = (pageName) => {
+  if (pageName === 'camera') {
+    return null
+  }
   const template = [
     {
       label: 'Edit',
