@@ -67,6 +67,8 @@
           const stream = await navigator.mediaDevices.getUserMedia({
             video: {
               deviceId: activeDeviceId,
+              width: { ideal: 1920 },
+              height: { ideal: 1080 },
             },
           })
           mediaRecorder = new MediaRecorder(stream, {
@@ -110,6 +112,8 @@
         const stream = await navigator.mediaDevices.getUserMedia({
           video: {
             deviceId: deviceId,
+            width: { ideal: 1920 },
+            height: { ideal: 1080 },
           },
         })
         video.srcObject = stream
