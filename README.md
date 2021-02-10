@@ -8,13 +8,14 @@ Open Sensing Platform for Human-Activity Recognition
 
 Develop
 ```
-$ ./serve
+$ yarn install  # Install javascript libraries.
+$ yarn pip      # Install python libraries used in the engine and plugins.
+$ yarn dev
 ```
 
-Deploy
+Build
 ```
-$ ./build
-=> dist/
+$ yarn build
 ```
 
 ## How to install community plugins
@@ -101,8 +102,3 @@ class SamplePlugin(LSPlugin):
         if LSRecorder().is_recording:
             LSRecorder().write_to("sample_raw.csv", data, flush=False)
 ```
-
-## Static file hosting
-
-* [__static](https://nklayman.github.io/vue-cli-plugin-electron-builder/guide/guide.html#handling-static-assets)
-* @/assets (@ is an alias to /src)

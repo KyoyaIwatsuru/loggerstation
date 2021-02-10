@@ -1,0 +1,73 @@
+{
+  "name": "loggerstation",
+  "productName": "LoggerStation",
+  "version": "1.0.0",
+  "main": "desktop/main/index.js",
+  "scripts": {
+    "dev": "run-p dev:python dev:js",
+    "build": "run-s build:pyinstaller build:next build:electron",
+    "fmt": "cd desktop && prettier --write 'renderer/pages/**/*.js' 'main/**/*.js'",
+    "pip": "for f in $(find . -maxdepth 3 -type f -name requirements.txt); do pip install -r $f; done",
+    "dev:python": "python engine/main.py",
+    "dev:js": "electron .",
+    "build:pyinstaller": "run-script-os",
+    "build:pyinstaller:win32": "cd engine && pyinstaller pyinstaller-win.spec --distpath=dist --workpath=build --clean --noconsole",
+    "build:pyinstaller:darwin": "cd engine && pyinstaller pyinstaller-mac.spec --distpath=dist --workpath=build --clean --noconsole",
+    "build:next": "cd desktop && next build renderer && next export renderer",
+    "build:electron": "electron-builder",
+    "postinstall": "electron-builder install-app-deps"
+  },
+  "build": {
+    "productName": "LoggerStation",
+    "appId": "io.shoya.loggerstation",
+    "asar": true,
+    "files": [
+      "desktop/main",
+      "desktop/renderer/out"
+    ],
+    "mac": {
+      "icon": "desktop/main/assets/icon.icns",
+      "extraResources": [
+        {
+          "from": "engine/dist/LoggerStation-Engine",
+          "to": "LoggerStation-Engine"
+        }
+      ]
+    },
+    "win": {
+      "icon": "desktop/main/assets/icon.ico",
+      "extraResources": [
+        {
+          "from": "engine/dist/LoggerStation-Engine.exe",
+          "to": "LoggerStation-Engine.exe"
+        }
+      ]
+    }
+  },
+  "prettier": {
+    "semi": false,
+    "singleQuote": true,
+    "tabWidth": 2
+  },
+  "devDependencies": {
+    "electron": "^11.2.3",
+    "electron-builder": "^22.9.1",
+    "next": "10.0.4",
+    "npm-run-all": "^4.1.5",
+    "prettier": "2.2.1",
+    "react": "^17.0.1",
+    "react-dom": "^17.0.1",
+    "run-script-os": "^1.1.5"
+  },
+  "dependencies": {
+    "@material-ui/core": "^4.11.3",
+    "@material-ui/icons": "^4.11.2",
+    "@material-ui/lab": "^4.0.0-alpha.57",
+    "axios": "^0.21.1",
+    "electron-is-dev": "^1.1.0",
+    "electron-next": "^3.1.5",
+    "heatmap.js": "^2.0.5",
+    "sass": "^1.32.6"
+  },
+  "license": "MIT"
+}

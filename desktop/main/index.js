@@ -299,7 +299,7 @@ if (!app.requestSingleInstanceLock()) {
   app.exit()
 } else {
   app.on('ready', async () => {
-    await prepareNext('./renderer')
+    await prepareNext(path.join(__dirname, '../renderer'))
 
     if (isDev) {
       if (process.platform === 'win32') {
