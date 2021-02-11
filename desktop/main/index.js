@@ -3,7 +3,7 @@ const prepareNext = require('electron-next')
 const url = require('url')
 const path = require('path')
 const axios = require('axios')
-const { app, protocol, BrowserWindow, Menu, Tray } = require('electron')
+const { app, protocol, BrowserWindow, Menu, Tray, ipcMain } = require('electron')
 
 const lsURL = 'http://localhost:8765'
 
@@ -327,3 +327,8 @@ if (!app.requestSingleInstanceLock()) {
     })
   })
 }
+
+ipcMain.handle('screenSize', (event, args) => {
+  const { screen } = require('electron')
+  return screen.getPrimaryDisplay().size
+})
