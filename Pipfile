@@ -1,0 +1,22 @@
+[[source]]
+url = "https://pypi.org/simple"
+verify_ssl = true
+name = "pypi"
+
+[packages]
+numpy = "*"
+tornado = "*"
+pyinstaller = "*"
+pillow = "*"
+tobii-research = "*"
+pypiwin32 = "*"
+
+[dev-packages]
+
+[requires]
+python_version = "3.5"
+
+[scripts]
+dev = "python main.py"
+build_win32 = "pyinstaller pyinstaller-win.spec --distpath=dist --workpath=build --clean --noconsole"
+build_darwin = "pyinstaller pyinstaller-mac.spec --distpath=dist --workpath=build --clean --noconsole"

@@ -8,8 +8,8 @@ Open Sensing Platform for Human-Activity Recognition
 
 Develop
 ```
-$ yarn install  # Install javascript libraries.
-$ yarn pip      # Install python libraries used in the engine and plugins.
+$ pipenv install # Install python packages
+$ yarn install  # Install javascript packages.
 $ yarn dev
 ```
 
@@ -17,6 +17,15 @@ Build
 ```
 $ yarn build
 ```
+
+## FAQs
+
+* `$ yarn dev` fails with an error message suggesting "Only one usage of each socket address (protocol/network address/port) is normally permitted."
+  * Run `$ yarn kill` to stop the old process.
+* How can I re-install all python packages?
+  * Run `$ pipenv --rm && pipenv install`
+* How can I re-install all javascript packages?
+  * Run `$ rm -rf node_modules && yarn install`
 
 ## How to install community plugins
 
