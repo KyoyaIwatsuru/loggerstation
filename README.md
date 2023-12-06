@@ -30,15 +30,16 @@ $ yarn build
 ## How to install community plugins
 
 Copy the plugin into a ``plugins`` directory.
-* https://github.com/shoya140/tobii-pro
-* https://github.com/shoya140/tobii-4c
-* https://github.com/shoya140/smi-redn
-* https://github.com/shoya140/gaze-streamer
-* https://github.com/shoya140/mcq-confidence
+* https://github.com/psyberlab/ls-tobii-pro
+* https://github.com/psyberlab/ls-tobii-pro-mac
+* https://github.com/psyberlab/ls-tobii-4c
+* https://github.com/psyberlab/ls-smi-redn
+* https://github.com/psyberlab/ls-gaze-streamer
+* https://github.com/psyberlab/ls-mcq-confidence
 
 ## How to develop a plugin
 
-As shown in [a sample plugin](https://github.com/shoya140/loggerstation/tree/master/plugins/sample), minimum requirements are ``interface.json`` and ``main.py``.
+As shown in [a sample plugin](https://github.com/psyberlab/loggerstation/tree/master/plugins/sample), minimum requirements are ``interface.json`` and ``main.py``.
 
 **interface.json**
 
