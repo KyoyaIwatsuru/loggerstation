@@ -1,10 +1,15 @@
 # -*- mode: python -*-
 
+import sys
+from pathlib import Path
+
 block_cipher = None
 
+python_dll = Path(sys.executable).with_name("python35.dll")
+extra_binaries = [(str(python_dll), ".")] if python_dll.exists() else []
 
 a = Analysis(['main.py'],
-             binaries=[],
+             binaries=extra_binaries,
              datas=[('..\\plugins\\', 'plugins')],
              hiddenimports=['pkg_resources.py2_warn', 'numpy', 'sklearn'],
              hookspath=['hooks'],

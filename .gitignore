@@ -8,6 +8,7 @@ engine/dist
 
 plugins/*
 plugins_ignored/*
+!plugins/ls-tobii-pro
 !plugins/sample
 
 desktop/renderer/.next/
